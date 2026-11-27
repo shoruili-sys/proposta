@@ -1,3 +1,5 @@
+'use client';
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, RotateCcw } from 'lucide-react';
 import { AnalysisPanel } from '@/components/AnalysisPanel';
@@ -35,26 +37,42 @@ const emptyProposal: ProposalData = {
 };
 
 export default function App() {
-  const initialSnapshot = useMemo(() => loadDraft(), []);
-  const [proposal, setProposal] = useState<ProposalData>(() => initialSnapshot?.proposal ?? emptyProposal);
-  const [discount, setDiscount] = useState<Discount | null>(() => initialSnapshot?.discount ?? null);
-  const [criteria, setCriteria] = useState<AnalysisCriteria>(
-    () => initialSnapshot?.criteria ?? loadCriteria() ?? { ...ANALYSIS_CRITERIA },
-  );
+  const [proposal, setProposal] = useState<ProposalData>(emptyProposal);
+  const [discount, setDiscount] = useState<Discount | null>(null);
+  const [criteria, setCriteria] = useState<AnalysisCriteria>({ ...ANALYSIS_CRITERIA });
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [showDiscountModal, setShowDiscountModal] = useState(false);
   const [analyzedAt, setAnalyzedAt] = useState<Date | null>(null);
   const [formKey, setFormKey] = useState(0);
+  const [hydrated, setHydrated] = useState(false);
+
+  // O Next.js pré-renderiza no servidor: o localStorage só pode ser lido depois
+  // da hidratação, para não divergir do HTML e não apagar o rascunho salvo.
+  useEffect(() => {
+    const snapshot = loadDraft();
+    if (snapshot) {
+      setProposal(snapshot.proposal);
+      setDiscount(snapshot.discount);
+      setCriteria({ ...ANALYSIS_CRITERIA, ...snapshot.criteria });
+      setFormKey((key) => key + 1);
+    } else {
+      const savedCriteria = loadCriteria();
+      if (savedCriteria) setCriteria(savedCriteria);
+    }
+    setHydrated(true);
+  }, []);
 
   // Rascunho e critérios persistem localmente, sem servidor nem login.
   useEffect(() => {
+    if (!hydrated) return;
     saveDraft({ proposal, discount, criteria });
-  }, [proposal, discount, criteria]);
+  }, [proposal, discount, criteria, hydrated]);
 
   useEffect(() => {
+    if (!hydrated) return;
     saveCriteria(criteria);
-  }, [criteria]);
+  }, [criteria, hydrated]);
 
   const selectedDevelopment = catalog.find((item) => proposal.unit.startsWith(item.name));
   const catalogTermLimit = selectedDevelopment?.maxFinancingTermMonths;

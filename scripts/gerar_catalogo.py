@@ -25,7 +25,7 @@ except ImportError as exc:  # pragma: no cover - dependência externa
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-OUTPUT = ROOT / "src" / "data" / "units.json"
+OUTPUT = ROOT / "data" / "units.json"
 REPORT = DOCS / "catalogo-validacao.txt"
 
 MONEY_TOLERANCE = 0.10

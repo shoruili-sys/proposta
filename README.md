@@ -2,25 +2,25 @@
 
 Aplicativo pessoal para montar uma proposta imobiliária, calcular totais e percentuais e validar quatro critérios comerciais configuráveis. Funciona inteiramente no navegador, sem login, backend ou banco de dados: rascunho e critérios ficam no `localStorage` deste navegador. Não há botões de histórico ou exportação na tela nesta versão.
 
-> **Versão integrada:** este simulador também está disponível como rota `/proposta` no repositório `vv-frontend`, servido pelo mesmo build/deploy do site. A manutenção atual deve ser feita lá; veja `docs/proposta/README.md` naquele projeto.
+> **Stack:** este projeto foi convertido para Next.js 14 (App Router), React 18, TypeScript e Tailwind — a mesma tecnologia do `vv-frontend` — e continua com deploy próprio. Existe também uma versão como rota `/proposta` no `vv-frontend`, servida pelo build do site.
 
 ## Executar localmente
 
-Requisitos: Node.js 22 ou compatível com as dependências do projeto.
+Requisitos: Node.js 20 ou superior.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Acesse `http://localhost:3000` (porta definida em `vite.config.ts`).
+Acesse `http://localhost:3000` (porta padrão do Next.js).
 
 ## Verificações
 
 ```bash
 npm test        # vitest run
-npm run build   # tsc -b && vite build
-npm run lint    # eslint .
+npm run build   # next build (gera .next/standalone)
+npm run lint    # next lint
 ```
 
 Os testes cobrem a leitura e formatação de valores em formato brasileiro, o catálogo gerado dos PDFs, o desconto (sem composição, por série e sobre o montante total), a persistência local, as rotinas de exportação JSON/CSV (mantidas para uso futuro) e o exemplo das telas de referência: total de R$ 3.394.201,33, prazo de 44 meses, captação à vista de 5%, captação até habite-se − 1 de 35% e captação mensal de 0,3250% — exemplo que reprova justamente o prazo e a captação mensal.
@@ -41,8 +41,8 @@ docker compose down
 
 1. Envie todos os arquivos, inclusive `package-lock.json`, para um repositório GitHub.
 2. No Coolify, crie uma aplicação a partir desse repositório.
-3. Selecione **Dockerfile** como método de build (multi-stage: Node 22 para compilar, Nginx para servir).
-4. A porta interna do contêiner é **80**. Não é necessário publicar a porta diretamente quando o proxy do Coolify estiver configurado.
+3. Selecione **Dockerfile** como método de build (multi-stage: Node 20, build standalone do Next.js).
+4. A porta interna do contêiner é **3000**. Não é necessário publicar a porta diretamente quando o proxy do Coolify estiver configurado.
 5. Configure o domínio e o HTTPS no Coolify.
 6. Faça o deploy. Não há variáveis de ambiente obrigatórias nem serviços de banco de dados.
 
@@ -72,7 +72,7 @@ O `docker-compose.yml` é útil localmente, mas não é obrigatório para o Cool
 | Captação até habite-se − 1 | Pagamentos anteriores ao mês da entrega, exceto financiamento ÷ total | Mínimo de 35% |
 | Captação mensal | Soma do valor de uma parcela de cada série mensal, sem multiplicar pela quantidade ÷ total | Mínimo de 0,35% |
 
-Esses números são **premissas de uso pessoal**, não regras emitidas pelas construtoras. Eles podem ser alterados na seção **Critérios usados na análise** da tela e ficam salvos no navegador; após alterar, clique em **Analisar proposta** novamente. Os padrões estão em `src/config/analysisCriteria.ts`. O `COMPARISON_EPSILON` (0,00001) tolera pequenas diferenças de parcelas já arredondadas em centavos nas comparações de prazo e percentuais; ajuste-o no mesmo arquivo se necessário.
+Esses números são **premissas de uso pessoal**, não regras emitidas pelas construtoras. Eles podem ser alterados na seção **Critérios usados na análise** da tela e ficam salvos no navegador; após alterar, clique em **Analisar proposta** novamente. Os padrões estão em `config/analysisCriteria.ts`. O `COMPARISON_EPSILON` (0,00001) tolera pequenas diferenças de parcelas já arredondadas em centavos nas comparações de prazo e percentuais; ajuste-o no mesmo arquivo se necessário.
 
 ### Catálogo gerado dos PDFs
 
@@ -82,11 +82,11 @@ Os dados vêm da pasta `docs/` e são lidos **uma vez**, na geração do catálo
 python3 scripts/gerar_catalogo.py
 ```
 
-O script lê todos os `docs/*.pdf` com `pypdf`, reconhece etapa, bloco, unidade, área privativa e valor total, valida a soma das parcelas contra o valor total e reescreve `src/data/units.json` com um objeto por empreendimento. Também grava `docs/catalogo-validacao.txt` com avisos de divergência, área inválida e unidades duplicadas. Não é preciso editar código para incluir novos PDFs; basta rodar o script, conferir o relatório de validação e fazer o build.
+O script lê todos os `docs/*.pdf` com `pypdf`, reconhece etapa, bloco, unidade, área privativa e valor total, valida a soma das parcelas contra o valor total e reescreve `data/units.json` com um objeto por empreendimento. Também grava `docs/catalogo-validacao.txt` com avisos de divergência, área inválida e unidades duplicadas. Não é preciso editar código para incluir novos PDFs; basta rodar o script, conferir o relatório de validação e fazer o build.
 
 ### Catálogo e preenchimento
 
-- `src/data/units.json` traz as unidades de cada PDF em `docs/` (atualmente 710 unidades em 6 empreendimentos reconhecidos; `docs/catalogo-validacao.txt` registra os avisos), com área e valor total. Ao selecionar o empreendimento e a unidade, o formulário preenche identificador, área e valor total da tabela; o valor/m² é derivado do total ÷ área. A data de entrega só é preenchida se o catálogo a informar.
+- `data/units.json` traz as unidades de cada PDF em `docs/` (atualmente 710 unidades em 6 empreendimentos reconhecidos; `docs/catalogo-validacao.txt` registra os avisos), com área e valor total. Ao selecionar o empreendimento e a unidade, o formulário preenche identificador, área e valor total da tabela; o valor/m² é derivado do total ÷ área. A data de entrega só é preenchida se o catálogo a informar.
 - O campo **Valor total da tabela** aceita o valor informado diretamente, formata os milhares com ponto e as casas decimais com vírgula (ex.: `123.456,00`) e recalcula o valor/m² exibido.
 - O botão **D** ao lado da parcela divide o total informado pela quantidade, preenchendo o valor de cada parcela.
 - As séries podem ser reordenadas por arraste (alça na coluna "Ordem").
@@ -112,31 +112,33 @@ O script lê todos os `docs/*.pdf` com `pypdf`, reconhece etapa, bloco, unidade,
 ## Estrutura
 
 ```text
-src/
-├── components/
-│   ├── AnalysisPanel.tsx       # Diagnóstico e tabela comparativa
-│   ├── CriteriaPanel.tsx       # Limites editáveis na tela
-│   ├── DiscountModal.tsx       # Desconto por percentual ou valor
-│   ├── Header.tsx
-│   ├── HistoryBar.tsx          # Histórico/exportação (não exibido na tela)
-│   ├── PaymentSeriesTable.tsx  # Séries, botão D e arraste
-│   ├── PrintReport.tsx         # Relatório A4 para PDF
-│   └── UnitDataForm.tsx        # Unidade e valor total da tabela
-├── config/           # Critérios, EPSILON e contato do relatório
-├── data/             # Catálogo gerado de unidades (units.json)
-├── types/            # Tipos TypeScript (inclui catalog.ts)
-├── utils/
-│   ├── calculations.ts e calculations.test.ts
-│   ├── discount.ts             # Aplicação de desconto
-│   ├── export.ts e export.test.ts
-│   ├── format.ts               # Formatação e leitura de valores
-│   └── storage.ts e storage.test.ts
-├── App.tsx           # Estado, persistência e integração
-└── index.css         # Tema, responsividade e estilos de impressão
+app/
+├── layout.tsx              # layout mínimo do Next.js
+├── page.tsx                # rota principal
+├── ProposalApp.tsx         # 'use client': estado, persistência e integração
+└── globals.css             # tema, responsividade e estilos de impressão
+components/
+├── AnalysisPanel.tsx       # Diagnóstico e tabela comparativa
+├── CriteriaPanel.tsx       # Limites editáveis na tela
+├── DiscountModal.tsx       # Desconto por percentual ou valor
+├── Header.tsx
+├── HistoryBar.tsx          # Histórico/exportação (não exibido na tela)
+├── PaymentSeriesTable.tsx  # Séries, botão D e arraste
+├── PrintReport.tsx         # Relatório A4 para PDF
+└── UnitDataForm.tsx        # Unidade e valor total da tabela
+config/             # Critérios, EPSILON e contato do relatório
+data/               # Catálogo gerado de unidades (units.json)
+types/              # Tipos TypeScript (inclui catalog.ts)
+utils/
+├── calculations.ts e calculations.test.ts
+├── discount.ts             # Aplicação de desconto
+├── export.ts e export.test.ts
+├── format.ts               # Formatação e leitura de valores
+└── storage.ts e storage.test.ts
 
 docs/                 # PDFs das tabelas de unidades e relatório de validação
 scripts/
-└── gerar_catalogo.py  # Lê docs/*.pdf, valida e gera src/data/units.json
+└── gerar_catalogo.py  # Lê docs/*.pdf, valida e gera data/units.json
 ```
 
 ## Observação de acesso

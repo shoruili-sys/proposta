@@ -1,19 +1,54 @@
-FROM node:22-alpine AS build
+# ============================================
+# Stage 1: Dependencies Installation Stage
+# ============================================
+FROM node:20-alpine AS deps
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci
+# Força development aqui pra garantir que devDependencies (typescript, etc.)
+# sejam instaladas mesmo se o Coolify injetar NODE_ENV=production em build-time
+ENV NODE_ENV=development
 
+COPY package.json package-lock.json* ./
+RUN npm ci --no-audit --no-fund
+
+# ============================================
+# Stage 2: Build Next.js application in standalone mode
+# ============================================
+FROM node:20-alpine AS builder
+WORKDIR /app
+
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
 RUN npm run build
 
-FROM nginx:alpine AS production
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+# ============================================
+# Stage 3: Run Next.js application
+# ============================================
+FROM node:20-alpine AS runner
+WORKDIR /app
 
-EXPOSE 80
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
+# Copia assets públicos
+COPY --from=builder --chown=node:node /app/public ./public
 
-CMD ["nginx", "-g", "daemon off;"]
+# Permissão correta pro cache de prerender
+RUN mkdir .next
+RUN chown node:node .next
+
+# Output standalone reduz drasticamente o tamanho da imagem
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+
+# Usuário "node" já vem pronto na imagem oficial — não precisa criar na mão
+USER node
+
+EXPOSE 3000
+CMD ["node", "server.js"]
