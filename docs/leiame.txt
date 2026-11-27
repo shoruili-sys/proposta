@@ -1,0 +1,9 @@
+em 03 - Diagnostico
+Quero que os dados do prazo de financiamento, seja pego de uma tabela em xls onde nesta mesma tabela, consta as unidades dispoíveis e seus respectivos valores para seerem utilizados como valor de tabela na opção 01 - unidade, tambem consta data de entrega e área privativa, isso tudo será pego da tabela.
+
+Analise tambem o arquivo em pdf Unidades_Vitta.pdf, veja se consegue ler e informe qual seria o melhor formato para eu armazenar essas informações.
+
+
+A tela para salvar em pdf está horrivel isso precisa ser formatado em forma de relatório para que seja de fácil leitura e de preferencia apareça a informação de validade de 24 horas.
+
+Estou pensando em ao inves de ter o botão imprimir em pdf, retornar o botão analise de proposta e ai nesta tela exibir o botão de imprimir e sim nesta tela de analise oferecer a opção de desconto, mas com opções de digitar o valor ou a porcentagem.
