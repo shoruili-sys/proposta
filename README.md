@@ -2,6 +2,8 @@
 
 Aplicativo pessoal para montar uma proposta imobiliária, calcular totais e percentuais e validar quatro critérios comerciais configuráveis. Funciona inteiramente no navegador, sem login, backend ou banco de dados: rascunho e critérios ficam no `localStorage` deste navegador. Não há botões de histórico ou exportação na tela nesta versão.
 
+> **Versão integrada:** este simulador também está disponível como rota `/proposta` no repositório `vv-frontend`, servido pelo mesmo build/deploy do site. A manutenção atual deve ser feita lá; veja `docs/proposta/README.md` naquele projeto.
+
 ## Executar localmente
 
 Requisitos: Node.js 22 ou compatível com as dependências do projeto.
