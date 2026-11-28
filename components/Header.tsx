@@ -1,4 +1,4 @@
-import { Building2, ShieldCheck } from 'lucide-react';
+import { Building2, MessageCircle, ShieldCheck } from 'lucide-react';
 
 export function Header() {
   return (
@@ -11,9 +11,21 @@ export function Header() {
             <p className="text-xs text-secondary">Análise imobiliária</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-sm text-secondary">
-          <ShieldCheck aria-hidden="true" className="size-4 text-mint" />
-          <span>Sem login, banco de dados ou envio de informações</span>
+        <div className="flex items-center gap-4 text-sm text-secondary">
+          <a
+            href="https://wa.me/551162657739"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 transition-colors hover:text-mint"
+            aria-label="Falar com o corretor no WhatsApp: (11) 62657-739"
+          >
+            <MessageCircle aria-hidden="true" className="size-4 text-mint" />
+            <span>(11) 62657-739</span>
+          </a>
+          <div className="flex items-center gap-2">
+            <ShieldCheck aria-hidden="true" className="size-4 text-mint" />
+            <span>Sem login, banco de dados ou envio de informações</span>
+          </div>
         </div>
       </div>
     </header>
