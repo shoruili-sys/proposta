@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera src/data/units.json a partir de todos os PDFs de unidades em docs/.
+"""Gera data/units.json a partir de todos os PDFs de unidades em docs/.
 
 Uso: python3 scripts/gerar_catalogo.py
 

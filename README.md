@@ -1,5 +1,7 @@
 # Proposta — análise imobiliária
 
+> Documentação completa para reconstruir o projeto: [`docs/DOCUMENTACAO.md`](docs/DOCUMENTACAO.md).
+
 Aplicativo pessoal para montar uma proposta imobiliária, calcular totais e percentuais e validar quatro critérios comerciais configuráveis. Funciona inteiramente no navegador, sem login, backend ou banco de dados: rascunho e critérios ficam no `localStorage` deste navegador. Não há botões de histórico ou exportação na tela nesta versão.
 
 > **Stack:** este projeto foi convertido para Next.js 14 (App Router), React 18, TypeScript e Tailwind — a mesma tecnologia do `vv-frontend` — e continua com deploy próprio. Existe também uma versão como rota `/proposta` no `vv-frontend`, servida pelo build do site.

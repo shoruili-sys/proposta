@@ -13,14 +13,14 @@ export function Header() {
         </div>
         <div className="flex items-center gap-4 text-sm text-secondary">
           <a
-            href="https://wa.me/551162657739"
+            href="https://wa.me/5511962657739"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 transition-colors hover:text-mint"
-            aria-label="Falar com o corretor no WhatsApp: (11) 62657-739"
+            aria-label="Falar com o corretor no WhatsApp: (11) 96265-7739"
           >
             <MessageCircle aria-hidden="true" className="size-4 text-mint" />
-            <span>(11) 62657-739</span>
+            <span>(11) 96265-7739</span>
           </a>
           <div className="flex items-center gap-2">
             <ShieldCheck aria-hidden="true" className="size-4 text-mint" />
