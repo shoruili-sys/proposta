@@ -1,17 +1,16 @@
 Relatório de validação do catálogo de unidades
-Data: 01/12/2026 17:35:27
+Data: 01/12/2026 17:57:50
 PDFs processados (6):
-  - Vitta_Ferraz_dez.pdf
   - arte_campo_limpo.pdf
   - flow.pdf
   - sense.pdf
+  - unidade_vitta.pdf
   - urban.pdf
   - vila_marina.pdf
-Total de unidades: 658
-Total de avisos: 76
+Total de unidades: 1078
+Total de avisos: 75
 
 Avisos:
-  - Vitta_Ferraz_dez.pdf: nenhuma unidade válida encontrada
   - arte_campo_limpo.pdf: unidade A-ÚNICA-2 — valor total R$ 345.741,99 difere da soma das parcelas R$ 345.741,83 (sinal R$ 100,00 + comissão R$ 20.744,52 + 36x R$ 1.341,77 + financiamento R$ 276.593,59; diferença R$ 0,16)
   - arte_campo_limpo.pdf: unidade A-ÚNICA-3 — valor total R$ 345.741,99 difere da soma das parcelas R$ 345.741,83 (sinal R$ 100,00 + comissão R$ 20.744,52 + 36x R$ 1.341,77 + financiamento R$ 276.593,59; diferença R$ 0,16)
   - arte_campo_limpo.pdf: unidade A-ÚNICA-6 — valor total R$ 345.741,99 difere da soma das parcelas R$ 345.741,83 (sinal R$ 100,00 + comissão R$ 20.744,52 + 36x R$ 1.341,77 + financiamento R$ 276.593,59; diferença R$ 0,16)

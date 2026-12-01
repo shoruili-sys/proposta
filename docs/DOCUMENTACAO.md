@@ -60,7 +60,7 @@ proposta/
 │   ├── analysisCriteria.ts # critérios padrão e COMPARISON_EPSILON
 │   └── contact.ts          # identificação no relatório impresso
 ├── data/
-│   ├── units.json          # catálogo gerado (6 empreendimentos, 710 unidades)
+│   ├── units.json          # catálogo gerado (6 empreendimentos, 1.078 unidades)
 │   └── units.test.ts       # testa o catálogo gerado
 ├── types/
 │   ├── catalog.ts
@@ -247,7 +247,7 @@ Sem isso há divergência de hidratação e risco de apagar o rascunho salvo. To
 2. Rode `python3 scripts/gerar_catalogo.py`.
 3. Confira `data/units.json` e `docs/catalogo-validacao.txt`.
 
-Estado atual: **6 empreendimentos, 710 unidades, 79 avisos**. Os avisos são divergências pequenas entre valor total e soma das parcelas; não impedem o uso. O script **não inventa data de entrega**: os PDFs informam apenas financiamento previsto.
+Estado atual: **6 empreendimentos, 1.078 unidades, 75 avisos**. O importador também expande os agrupamentos de torre, andar e final do Vitta Ferraz e usa a coluna PREÇO, não AVALIAÇÃO. Os avisos são divergências entre valor total e soma das parcelas; não impedem o uso. O script **não inventa data de entrega**: os PDFs informam apenas financiamento previsto.
 
 ### 5.5. Validação final
 
@@ -638,7 +638,7 @@ A rota é estática: não há chamadas a Strapi, banco ou API externa no build. 
 [ ] npm test → 4 arquivos / 22 testes
 [ ] npm run lint → sem avisos
 [ ] npm run build → rota '/' gerada como estática
-[ ] python3 scripts/gerar_catalogo.py → 6 empreendimentos / 710 unidades / 79 avisos
+[ ] python3 scripts/gerar_catalogo.py → 6 empreendimentos / 1.078 unidades / 75 avisos
 [ ] curl / retorna HTTP 200
 [ ] Texto "Proposta" e "Análise imobiliária" presentes no HTML
 [ ] Link https://wa.me/5511962657739 presente no HTML

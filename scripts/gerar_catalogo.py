@@ -42,7 +42,6 @@ MONEY = re.compile(r"R\$\s*(?P<value>\d[\d.,]*)\b", re.IGNORECASE)
 PARCELAS_MENSAIS = re.compile(
     r"PARCELAS\s+MENSAIS\s*\(?\s*(\d+)\s*x", re.IGNORECASE | re.DOTALL
 )
-
 HEADER_NOISE = re.compile(
     r"tabela|novembro|dezembro|janeiro|fevereiro|março|abril|maio|junho|"
     r"julho|agosto|setembro|outubro|etapa|bloco|unidade|área|valor|sinal|"
@@ -96,9 +95,121 @@ def monthly_installments(text: str) -> int:
     return int(match.group(1)) if match else 1
 
 
+def vitta_floors(label: str) -> list[int]:
+    if label.casefold() == "térreo":
+        return [0]
+    if ":" in label:
+        start, end = (int(value) for value in label.split(":"))
+        return list(range(min(start, end), max(start, end) + 1))
+    return [int(value) for value in label.split(";")]
+
+
+def parse_vitta_pdf(path: Path, pages: list) -> tuple[dict, list[str]]:
+    """Expande os andares e finais agrupados da tabela do Vitta Ferraz."""
+    development = {
+        "id": "vitta-ferraz",
+        "name": "Vitta Ferraz",
+        "city": "",
+        "state": "",
+        "deliveryDate": "",
+        "units": [],
+    }
+    warnings: list[str] = []
+    seen: set[str] = set()
+    floors_by_tower: dict[str, list[tuple[float, str]]] = {}
+    rows: list[tuple[str, float, list[int], float, float]] = []
+    floor_label = re.compile(r"TÉRREO|\d{1,2}(?::\d{1,2}|;\d{1,2})*", re.IGNORECASE)
+    final_list = re.compile(r"\d{1,2}(?:;\d{1,2})*")
+    area_value = re.compile(r"\d{1,2},\d{2}")
+
+    for page in pages:
+        fragments: list[tuple[float, float, str]] = []
+
+        def collect_text(text, _cm, tm, _font, _font_size) -> None:
+            value = " ".join(text.split())
+            if value:
+                fragments.append((round(float(tm[5]), 1), float(tm[4]), value))
+
+        page.extract_text(visitor_text=collect_text)
+        lines: dict[float, list[tuple[float, str]]] = {}
+        for y, x, value in fragments:
+            lines.setdefault(y, []).append((x, value))
+
+        tower = ""
+        for y in sorted(lines, reverse=True):
+            cells = sorted(lines[y])
+            line = " ".join(value for _, value in cells)
+            tower_match = re.search(r"\bTORRE\s*(\d+)\b", line, re.IGNORECASE)
+            if tower_match:
+                tower = tower_match.group(1)
+                floors_by_tower.setdefault(tower, [])
+
+            if not tower:
+                continue
+
+            for x, value in cells:
+                if x < 50 and floor_label.fullmatch(value):
+                    floors_by_tower[tower].append((y, value))
+
+            monetary_values = [to_number(value) for value in MONEY.findall(line)]
+            finals = next(
+                (value for x, value in cells if 45 <= x < 110 and final_list.fullmatch(value)),
+                None,
+            )
+            area = next(
+                (value for x, value in cells if 100 <= x < 145 and area_value.fullmatch(value)),
+                None,
+            )
+            if len(monetary_values) == 5 and finals and area:
+                rows.append((
+                    tower,
+                    y,
+                    [int(value) for value in finals.split(";")],
+                    to_number(area),
+                    monetary_values[3],  # PREÇO is before AVALIAÇÃO in the table.
+                ))
+
+    for tower, y, finals, area, total in rows:
+        if area <= 0 or area > MAX_AREA:
+            warnings.append(
+                f"{path.name}: unidade da torre {tower} descartada — área privativa "
+                f"inválida ({area:g} m²)"
+            )
+            continue
+        floor_options = floors_by_tower.get(tower, [])
+        if not floor_options:
+            warnings.append(f"{path.name}: torre {tower}, linha em y={y:g} sem andar identificado")
+            continue
+        floor = min(floor_options, key=lambda item: abs(item[0] - y))[1]
+        for level in vitta_floors(floor):
+            for final in finals:
+                unit = f"{level}{final:02d}" if level else f"{final:02d}"
+                unit_id = f"T{tower}-{unit}"
+                if unit_id in seen:
+                    warnings.append(
+                        f"{path.name}: unidade {unit_id} duplicada na tabela "
+                        "— segunda ocorrência ignorada"
+                    )
+                    continue
+                seen.add(unit_id)
+                development["units"].append({
+                    "id": unit_id,
+                    "block": f"Torre {tower}",
+                    "unit": unit,
+                    "area": round(area, 4),
+                    "totalPrice": round(total, 2),
+                })
+
+    return development, warnings
+
+
 def parse_pdf(path: Path) -> tuple[dict, list[str]]:
     """Lê um PDF e devolve o empreendimento e os avisos da validação local."""
-    text = "\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
+    reader = PdfReader(str(path))
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    if "VITTA FERRAZ" in text.upper() and "ANDAR" in text.upper():
+        return parse_vitta_pdf(path, reader.pages)
+
     forecast = re.search(r"FINANCIAMENTO\s+PREVISTO.*?(\d{2}/\d{2}/\d{4})", text, re.IGNORECASE | re.DOTALL)
     installments = monthly_installments(text)
     has_commission = bool(re.search(r"COMISS[ÃA]O", text, re.IGNORECASE))
