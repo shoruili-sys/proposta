@@ -95,17 +95,8 @@ def monthly_installments(text: str) -> int:
     return int(match.group(1)) if match else 1
 
 
-def vitta_floors(label: str) -> list[int]:
-    if label.casefold() == "térreo":
-        return [0]
-    if ":" in label:
-        start, end = (int(value) for value in label.split(":"))
-        return list(range(min(start, end), max(start, end) + 1))
-    return [int(value) for value in label.split(";")]
-
-
 def parse_vitta_pdf(path: Path, pages: list) -> tuple[dict, list[str]]:
-    """Expande os andares e finais agrupados da tabela do Vitta Ferraz."""
+    """Imports the printed Vitta price rows without expanding grouped units."""
     development = {
         "id": "vitta-ferraz",
         "name": "Vitta Ferraz",
@@ -115,9 +106,8 @@ def parse_vitta_pdf(path: Path, pages: list) -> tuple[dict, list[str]]:
         "units": [],
     }
     warnings: list[str] = []
-    seen: set[str] = set()
     floors_by_tower: dict[str, list[tuple[float, str]]] = {}
-    rows: list[tuple[str, float, list[int], float, float]] = []
+    rows: list[tuple[str, float, str, float, float, str, str]] = []
     floor_label = re.compile(r"TÉRREO|\d{1,2}(?::\d{1,2}|;\d{1,2})*", re.IGNORECASE)
     final_list = re.compile(r"\d{1,2}(?:;\d{1,2})*")
     area_value = re.compile(r"\d{1,2},\d{2}")
@@ -160,16 +150,21 @@ def parse_vitta_pdf(path: Path, pages: list) -> tuple[dict, list[str]]:
                 (value for x, value in cells if 100 <= x < 145 and area_value.fullmatch(value)),
                 None,
             )
+            unit_type = next((value for x, value in cells if 145 <= x < 185), "")
+            parking = next((value for x, value in cells if 185 <= x < 225), "")
             if len(monetary_values) == 5 and finals and area:
                 rows.append((
                     tower,
                     y,
-                    [int(value) for value in finals.split(";")],
+                    finals,
                     to_number(area),
                     monetary_values[3],  # PREÇO is before AVALIAÇÃO in the table.
+                    unit_type,
+                    parking,
                 ))
 
-    for tower, y, finals, area, total in rows:
+    row_numbers: dict[str, int] = {}
+    for tower, y, finals, area, total, unit_type, parking in rows:
         if area <= 0 or area > MAX_AREA:
             warnings.append(
                 f"{path.name}: unidade da torre {tower} descartada — área privativa "
@@ -181,24 +176,20 @@ def parse_vitta_pdf(path: Path, pages: list) -> tuple[dict, list[str]]:
             warnings.append(f"{path.name}: torre {tower}, linha em y={y:g} sem andar identificado")
             continue
         floor = min(floor_options, key=lambda item: abs(item[0] - y))[1]
-        for level in vitta_floors(floor):
-            for final in finals:
-                unit = f"{level}{final:02d}" if level else f"{final:02d}"
-                unit_id = f"T{tower}-{unit}"
-                if unit_id in seen:
-                    warnings.append(
-                        f"{path.name}: unidade {unit_id} duplicada na tabela "
-                        "— segunda ocorrência ignorada"
-                    )
-                    continue
-                seen.add(unit_id)
-                development["units"].append({
-                    "id": unit_id,
-                    "block": f"Torre {tower}",
-                    "unit": unit,
-                    "area": round(area, 4),
-                    "totalPrice": round(total, 2),
-                })
+        row_numbers[tower] = row_numbers.get(tower, 0) + 1
+        unit_id = f"T{tower}-linha-{row_numbers[tower]:02d}"
+        display_name = (
+            f"Torre {tower} · Andar {floor} · Final {finals} · "
+            f"{unit_type} · Vaga {parking}"
+        )
+        development["units"].append({
+            "id": unit_id,
+            "block": f"Torre {tower}",
+            "unit": f"Andar {floor} · final {finals}",
+            "displayName": display_name,
+            "area": round(area, 4),
+            "totalPrice": round(total, 2),
+        })
 
     return development, warnings
 
@@ -301,7 +292,9 @@ def parse_pdf(path: Path) -> tuple[dict, list[str]]:
     return development, warnings
 
 
-def write_report(pdfs: list[Path], total_units: int, warnings: list[str], infos: list[str]) -> None:
+def write_report(
+    pdfs: list[Path], total_records: int, warnings: list[str], infos: list[str]
+) -> None:
     lines = [
         "Relatório de validação do catálogo de unidades",
         f"Data: {datetime.now().strftime('%d/%m/%Y %H:%M:%S')}",
@@ -309,7 +302,7 @@ def write_report(pdfs: list[Path], total_units: int, warnings: list[str], infos:
     ]
     lines.extend(f"  - {path.name}" for path in pdfs)
     lines.extend([
-        f"Total de unidades: {total_units}",
+        f"Total de registros no catálogo: {total_records}",
         f"Total de avisos: {len(warnings)}",
         "",
         "Avisos:",
@@ -366,8 +359,8 @@ def main() -> None:
             known = {unit["id"] for unit in existing["units"]}
             existing["units"].extend(unit for unit in parsed["units"] if unit["id"] not in known)
 
-    total_units = sum(len(item["units"]) for item in developments.values())
-    write_report(pdfs, total_units, warnings, infos)
+    total_records = sum(len(item["units"]) for item in developments.values())
+    write_report(pdfs, total_records, warnings, infos)
 
     if not pdfs:
         raise SystemExit(f"Nenhum PDF encontrado em {DOCS}")
@@ -380,7 +373,7 @@ def main() -> None:
         encoding="utf-8",
     )
     print(
-        f"{len(developments)} empreendimento(s), {total_units} unidade(s), "
+        f"{len(developments)} empreendimento(s), {total_records} registro(s) no catálogo, "
         f"{len(warnings)} aviso(s) -> {OUTPUT.relative_to(ROOT)}"
     )
 

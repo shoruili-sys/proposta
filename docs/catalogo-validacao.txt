@@ -1,5 +1,5 @@
 Relatório de validação do catálogo de unidades
-Data: 01/12/2026 17:57:50
+Data: 01/12/2026 18:54:09
 PDFs processados (6):
   - arte_campo_limpo.pdf
   - flow.pdf
@@ -7,7 +7,7 @@ PDFs processados (6):
   - unidade_vitta.pdf
   - urban.pdf
   - vila_marina.pdf
-Total de unidades: 1078
+Total de registros no catálogo: 724
 Total de avisos: 75
 
 Avisos:

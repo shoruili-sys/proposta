@@ -84,11 +84,11 @@ Os dados vêm da pasta `docs/` e são lidos **uma vez**, na geração do catálo
 python3 scripts/gerar_catalogo.py
 ```
 
-O script lê todos os `docs/*.pdf` com `pypdf`, reconhece etapa, bloco, unidade, área privativa e valor total, valida a soma das parcelas contra o valor total e reescreve `data/units.json` com um objeto por empreendimento. Para o Vitta Ferraz, expande as faixas de torre/andar/final, associa cada unidade à área e ao **PREÇO** (sem confundir com a coluna **AVALIAÇÃO**). Também grava `docs/catalogo-validacao.txt` com avisos de divergência, área inválida e unidades duplicadas. Não é preciso editar código para incluir novos PDFs; basta rodar o script, conferir o relatório de validação e fazer o build.
+O script lê todos os `docs/*.pdf` com `pypdf`, reconhece etapa, bloco, unidade, área privativa e valor total, valida a soma das parcelas contra o valor total e reescreve `data/units.json` com um objeto por empreendimento. No PDF do Vitta Ferraz, cada linha de preço impressa vira um registro, preservando literalmente os andares e finais agrupados; não expande faixas em unidades nem afirma disponibilidade. Usa a coluna **PREÇO**, não **AVALIAÇÃO**. O relatório `docs/catalogo-validacao.txt` registra avisos e a contagem de registros. Não é preciso editar código para incluir novos PDFs; basta rodar o script, conferir o relatório e fazer o build.
 
 ### Catálogo e preenchimento
 
-- `data/units.json` traz as unidades de cada PDF em `docs/` (atualmente 1.078 unidades em 6 empreendimentos reconhecidos; `docs/catalogo-validacao.txt` registra os avisos), com área e valor total. Ao selecionar o empreendimento e a unidade, o formulário preenche identificador, área e valor total da tabela; o valor/m² é derivado do total ÷ área. A data de entrega só é preenchida se o catálogo a informar.
+- `data/units.json` traz 724 registros em 6 empreendimentos: 658 unidades dos outros PDFs e 66 linhas de preço do PDF do Vitta Ferraz (23 na Torre 1, 22 na Torre 2 e 21 na Torre 3). Essas 66 linhas **não são uma contagem de unidades disponíveis**; o PDF agrupa andares e finais, sem indicar estoque por unidade. O formulário preserva os agrupamentos ao selecionar uma linha da tabela. A data de entrega só é preenchida se o catálogo a informar.
 - O campo **Valor total da tabela** aceita o valor informado diretamente, formata os milhares com ponto e as casas decimais com vírgula (ex.: `123.456,00`) e recalcula o valor/m² exibido.
 - O botão **D** ao lado da parcela divide o total informado pela quantidade, preenchendo o valor de cada parcela.
 - As séries podem ser reordenadas por arraste (alça na coluna "Ordem").

@@ -2,6 +2,8 @@ export interface CatalogUnit {
   id: string;
   block: string;
   unit: string;
+  /** Friendly label for grouped price-table rows that are not individual units. */
+  displayName?: string;
   area: number;
   totalPrice: number;
 }

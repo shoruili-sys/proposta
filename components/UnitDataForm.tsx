@@ -61,7 +61,12 @@ export function UnitDataForm({ data, onChange, developments }: UnitDataFormProps
     const unit = development?.units.find((item) => item.id === unitId);
     if (!development || !unit) return;
 
-    onChange('unit', `${development.name} - Bloco ${unit.block} - U-${unit.unit}`);
+    onChange(
+      'unit',
+      unit.displayName
+        ? `${development.name} - Tabela: ${unit.displayName}`
+        : `${development.name} - Bloco ${unit.block} - U-${unit.unit}`,
+    );
     // Os PDFs de referência não trazem entrega: só preenche se o catálogo informar.
     if (development.deliveryDate) onChange('deliveryDate', development.deliveryDate);
     onChange('area', toBrazilianNumber(unit.area));
@@ -123,12 +128,12 @@ export function UnitDataForm({ data, onChange, developments }: UnitDataFormProps
           </select>
         </label>
         <label className="field-label sm:col-span-2 lg:col-span-2">
-          Unidade do catálogo
+          Unidade ou linha do catálogo
           <select className={inputClass} value={selectedUnitId} onChange={handleUnitChange} disabled={!selectedDevelopmentId}>
             <option value="">Selecione uma unidade</option>
             {units.map((unit) => (
               <option key={unit.id} value={unit.id}>
-                Bloco {unit.block} · U-{unit.unit} · {toBrazilianNumber(unit.area)} m² · {formatCurrency(unit.totalPrice)}
+                {unit.displayName ?? `Bloco ${unit.block} · U-${unit.unit}`} · {toBrazilianNumber(unit.area)} m² · {formatCurrency(unit.totalPrice)}
               </option>
             ))}
           </select>

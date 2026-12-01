@@ -3657,2942 +3657,530 @@
       "deliveryDate": "",
       "units": [
         {
-          "id": "T1-1301",
+          "id": "T1-linha-01",
           "block": "Torre 1",
-          "unit": "1301",
+          "unit": "Andar 13 · final 1;2;5;6;9;10",
+          "displayName": "Torre 1 · Andar 13 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 250427.09
         },
         {
-          "id": "T1-1302",
+          "id": "T1-linha-02",
           "block": "Torre 1",
-          "unit": "1302",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1305",
-          "block": "Torre 1",
-          "unit": "1305",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1306",
-          "block": "Torre 1",
-          "unit": "1306",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1309",
-          "block": "Torre 1",
-          "unit": "1309",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1310",
-          "block": "Torre 1",
-          "unit": "1310",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1303",
-          "block": "Torre 1",
-          "unit": "1303",
+          "unit": "Andar 13 · final 3;8",
+          "displayName": "Torre 1 · Andar 13 · Final 3;8 · PNE · Vaga PNE",
           "area": 39.03,
           "totalPrice": 258573.81
         },
         {
-          "id": "T1-1308",
+          "id": "T1-linha-03",
           "block": "Torre 1",
-          "unit": "1308",
-          "area": 39.03,
-          "totalPrice": 258573.81
-        },
-        {
-          "id": "T1-1304",
-          "block": "Torre 1",
-          "unit": "1304",
+          "unit": "Andar 13 · final 4;7",
+          "displayName": "Torre 1 · Andar 13 · Final 4;7 · PNE · Vaga PNE",
           "area": 38.68,
           "totalPrice": 256685.5
         },
         {
-          "id": "T1-1307",
+          "id": "T1-linha-04",
           "block": "Torre 1",
-          "unit": "1307",
-          "area": 38.68,
-          "totalPrice": 256685.5
-        },
-        {
-          "id": "T1-1001",
-          "block": "Torre 1",
-          "unit": "1001",
+          "unit": "Andar 10:12 · final 1;2;5;6;9;10",
+          "displayName": "Torre 1 · Andar 10:12 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 250427.09
         },
         {
-          "id": "T1-1002",
+          "id": "T1-linha-05",
           "block": "Torre 1",
-          "unit": "1002",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1005",
-          "block": "Torre 1",
-          "unit": "1005",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1006",
-          "block": "Torre 1",
-          "unit": "1006",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1009",
-          "block": "Torre 1",
-          "unit": "1009",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1010",
-          "block": "Torre 1",
-          "unit": "1010",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1101",
-          "block": "Torre 1",
-          "unit": "1101",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1102",
-          "block": "Torre 1",
-          "unit": "1102",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1105",
-          "block": "Torre 1",
-          "unit": "1105",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1106",
-          "block": "Torre 1",
-          "unit": "1106",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1109",
-          "block": "Torre 1",
-          "unit": "1109",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1110",
-          "block": "Torre 1",
-          "unit": "1110",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1201",
-          "block": "Torre 1",
-          "unit": "1201",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1202",
-          "block": "Torre 1",
-          "unit": "1202",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1205",
-          "block": "Torre 1",
-          "unit": "1205",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1206",
-          "block": "Torre 1",
-          "unit": "1206",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1209",
-          "block": "Torre 1",
-          "unit": "1209",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1210",
-          "block": "Torre 1",
-          "unit": "1210",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T1-1003",
-          "block": "Torre 1",
-          "unit": "1003",
+          "unit": "Andar 10:12 · final 3;8",
+          "displayName": "Torre 1 · Andar 10:12 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 250319.19
         },
         {
-          "id": "T1-1008",
+          "id": "T1-linha-06",
           "block": "Torre 1",
-          "unit": "1008",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T1-1103",
-          "block": "Torre 1",
-          "unit": "1103",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T1-1108",
-          "block": "Torre 1",
-          "unit": "1108",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T1-1203",
-          "block": "Torre 1",
-          "unit": "1203",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T1-1208",
-          "block": "Torre 1",
-          "unit": "1208",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T1-1004",
-          "block": "Torre 1",
-          "unit": "1004",
+          "unit": "Andar 10:12 · final 4;7",
+          "displayName": "Torre 1 · Andar 10:12 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 248430.88
         },
         {
-          "id": "T1-1007",
+          "id": "T1-linha-07",
           "block": "Torre 1",
-          "unit": "1007",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T1-1104",
-          "block": "Torre 1",
-          "unit": "1104",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T1-1107",
-          "block": "Torre 1",
-          "unit": "1107",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T1-1204",
-          "block": "Torre 1",
-          "unit": "1204",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T1-1207",
-          "block": "Torre 1",
-          "unit": "1207",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T1-501",
-          "block": "Torre 1",
-          "unit": "501",
+          "unit": "Andar 05:09 · final 1;2;5;6;9;10",
+          "displayName": "Torre 1 · Andar 05:09 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 246534.26
         },
         {
-          "id": "T1-502",
+          "id": "T1-linha-08",
           "block": "Torre 1",
-          "unit": "502",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-505",
-          "block": "Torre 1",
-          "unit": "505",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-506",
-          "block": "Torre 1",
-          "unit": "506",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-509",
-          "block": "Torre 1",
-          "unit": "509",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-510",
-          "block": "Torre 1",
-          "unit": "510",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-601",
-          "block": "Torre 1",
-          "unit": "601",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-602",
-          "block": "Torre 1",
-          "unit": "602",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-605",
-          "block": "Torre 1",
-          "unit": "605",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-606",
-          "block": "Torre 1",
-          "unit": "606",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-609",
-          "block": "Torre 1",
-          "unit": "609",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-610",
-          "block": "Torre 1",
-          "unit": "610",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-701",
-          "block": "Torre 1",
-          "unit": "701",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-702",
-          "block": "Torre 1",
-          "unit": "702",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-705",
-          "block": "Torre 1",
-          "unit": "705",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-706",
-          "block": "Torre 1",
-          "unit": "706",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-709",
-          "block": "Torre 1",
-          "unit": "709",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-710",
-          "block": "Torre 1",
-          "unit": "710",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-801",
-          "block": "Torre 1",
-          "unit": "801",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-802",
-          "block": "Torre 1",
-          "unit": "802",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-805",
-          "block": "Torre 1",
-          "unit": "805",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-806",
-          "block": "Torre 1",
-          "unit": "806",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-809",
-          "block": "Torre 1",
-          "unit": "809",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-810",
-          "block": "Torre 1",
-          "unit": "810",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-901",
-          "block": "Torre 1",
-          "unit": "901",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-902",
-          "block": "Torre 1",
-          "unit": "902",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-905",
-          "block": "Torre 1",
-          "unit": "905",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-906",
-          "block": "Torre 1",
-          "unit": "906",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-909",
-          "block": "Torre 1",
-          "unit": "909",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-910",
-          "block": "Torre 1",
-          "unit": "910",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T1-503",
-          "block": "Torre 1",
-          "unit": "503",
+          "unit": "Andar 05:09 · final 3;8",
+          "displayName": "Torre 1 · Andar 05:09 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 246428.44
         },
         {
-          "id": "T1-508",
+          "id": "T1-linha-09",
           "block": "Torre 1",
-          "unit": "508",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-603",
-          "block": "Torre 1",
-          "unit": "603",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-608",
-          "block": "Torre 1",
-          "unit": "608",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-703",
-          "block": "Torre 1",
-          "unit": "703",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-708",
-          "block": "Torre 1",
-          "unit": "708",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-803",
-          "block": "Torre 1",
-          "unit": "803",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-808",
-          "block": "Torre 1",
-          "unit": "808",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-903",
-          "block": "Torre 1",
-          "unit": "903",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-908",
-          "block": "Torre 1",
-          "unit": "908",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T1-504",
-          "block": "Torre 1",
-          "unit": "504",
+          "unit": "Andar 05:09 · final 4;7",
+          "displayName": "Torre 1 · Andar 05:09 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 244576.44
         },
         {
-          "id": "T1-507",
+          "id": "T1-linha-10",
           "block": "Torre 1",
-          "unit": "507",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-604",
-          "block": "Torre 1",
-          "unit": "604",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-607",
-          "block": "Torre 1",
-          "unit": "607",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-704",
-          "block": "Torre 1",
-          "unit": "704",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-707",
-          "block": "Torre 1",
-          "unit": "707",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-804",
-          "block": "Torre 1",
-          "unit": "804",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-807",
-          "block": "Torre 1",
-          "unit": "807",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-904",
-          "block": "Torre 1",
-          "unit": "904",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-907",
-          "block": "Torre 1",
-          "unit": "907",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T1-401",
-          "block": "Torre 1",
-          "unit": "401",
+          "unit": "Andar 04 · final 1;2;5;6;9;10",
+          "displayName": "Torre 1 · Andar 04 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 242641.44
         },
         {
-          "id": "T1-402",
+          "id": "T1-linha-11",
           "block": "Torre 1",
-          "unit": "402",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T1-405",
-          "block": "Torre 1",
-          "unit": "405",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T1-406",
-          "block": "Torre 1",
-          "unit": "406",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T1-409",
-          "block": "Torre 1",
-          "unit": "409",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T1-410",
-          "block": "Torre 1",
-          "unit": "410",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T1-403",
-          "block": "Torre 1",
-          "unit": "403",
+          "unit": "Andar 04 · final 3;8",
+          "displayName": "Torre 1 · Andar 04 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 242537.68
         },
         {
-          "id": "T1-408",
+          "id": "T1-linha-12",
           "block": "Torre 1",
-          "unit": "408",
+          "unit": "Andar 04 · final 4;7",
+          "displayName": "Torre 1 · Andar 04 · Final 4;7 · TIPO · Vaga CARRO",
+          "area": 37.15,
+          "totalPrice": 240722.0
+        },
+        {
+          "id": "T1-linha-13",
+          "block": "Torre 1",
+          "unit": "Andar 02;03 · final 1;2;5;6;9;10",
+          "displayName": "Torre 1 · Andar 02;03 · Final 1;2;5;6;9;10 · TIPO · Vaga MOTO",
+          "area": 37.52,
+          "totalPrice": 227641.44
+        },
+        {
+          "id": "T1-linha-14",
+          "block": "Torre 1",
+          "unit": "Andar 02;03 · final 3;8",
+          "displayName": "Torre 1 · Andar 02;03 · Final 3;8 · TIPO · Vaga MOTO",
+          "area": 37.5,
+          "totalPrice": 227537.68
+        },
+        {
+          "id": "T1-linha-15",
+          "block": "Torre 1",
+          "unit": "Andar 02;03 · final 4;7",
+          "displayName": "Torre 1 · Andar 02;03 · Final 4;7 · TIPO · Vaga MOTO",
+          "area": 37.15,
+          "totalPrice": 225722.0
+        },
+        {
+          "id": "T1-linha-16",
+          "block": "Torre 1",
+          "unit": "Andar 01 · final 1;2;5;6;9;10",
+          "displayName": "Torre 1 · Andar 01 · Final 1;2;5;6;9;10 · TIPO · Vaga MOTO",
+          "area": 37.52,
+          "totalPrice": 227641.44
+        },
+        {
+          "id": "T1-linha-17",
+          "block": "Torre 1",
+          "unit": "Andar 01 · final 3;8",
+          "displayName": "Torre 1 · Andar 01 · Final 3;8 · TIPO · Vaga PNE",
           "area": 37.5,
           "totalPrice": 242537.68
         },
         {
-          "id": "T1-404",
+          "id": "T1-linha-18",
           "block": "Torre 1",
-          "unit": "404",
+          "unit": "Andar 01 · final 4",
+          "displayName": "Torre 1 · Andar 01 · Final 4 · TIPO · Vaga PNE",
           "area": 37.15,
           "totalPrice": 240722.0
         },
         {
-          "id": "T1-407",
+          "id": "T1-linha-19",
           "block": "Torre 1",
-          "unit": "407",
+          "unit": "Andar 01 · final 7",
+          "displayName": "Torre 1 · Andar 01 · Final 7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 240722.0
         },
         {
-          "id": "T1-201",
+          "id": "T1-linha-20",
           "block": "Torre 1",
-          "unit": "201",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-202",
-          "block": "Torre 1",
-          "unit": "202",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-205",
-          "block": "Torre 1",
-          "unit": "205",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-206",
-          "block": "Torre 1",
-          "unit": "206",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-209",
-          "block": "Torre 1",
-          "unit": "209",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-210",
-          "block": "Torre 1",
-          "unit": "210",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-301",
-          "block": "Torre 1",
-          "unit": "301",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-302",
-          "block": "Torre 1",
-          "unit": "302",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-305",
-          "block": "Torre 1",
-          "unit": "305",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-306",
-          "block": "Torre 1",
-          "unit": "306",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-309",
-          "block": "Torre 1",
-          "unit": "309",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-310",
-          "block": "Torre 1",
-          "unit": "310",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-203",
-          "block": "Torre 1",
-          "unit": "203",
-          "area": 37.5,
-          "totalPrice": 227537.68
-        },
-        {
-          "id": "T1-208",
-          "block": "Torre 1",
-          "unit": "208",
-          "area": 37.5,
-          "totalPrice": 227537.68
-        },
-        {
-          "id": "T1-303",
-          "block": "Torre 1",
-          "unit": "303",
-          "area": 37.5,
-          "totalPrice": 227537.68
-        },
-        {
-          "id": "T1-308",
-          "block": "Torre 1",
-          "unit": "308",
-          "area": 37.5,
-          "totalPrice": 227537.68
-        },
-        {
-          "id": "T1-204",
-          "block": "Torre 1",
-          "unit": "204",
-          "area": 37.15,
-          "totalPrice": 225722.0
-        },
-        {
-          "id": "T1-207",
-          "block": "Torre 1",
-          "unit": "207",
-          "area": 37.15,
-          "totalPrice": 225722.0
-        },
-        {
-          "id": "T1-304",
-          "block": "Torre 1",
-          "unit": "304",
-          "area": 37.15,
-          "totalPrice": 225722.0
-        },
-        {
-          "id": "T1-307",
-          "block": "Torre 1",
-          "unit": "307",
-          "area": 37.15,
-          "totalPrice": 225722.0
-        },
-        {
-          "id": "T1-101",
-          "block": "Torre 1",
-          "unit": "101",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-102",
-          "block": "Torre 1",
-          "unit": "102",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-105",
-          "block": "Torre 1",
-          "unit": "105",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-106",
-          "block": "Torre 1",
-          "unit": "106",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-109",
-          "block": "Torre 1",
-          "unit": "109",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-110",
-          "block": "Torre 1",
-          "unit": "110",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T1-103",
-          "block": "Torre 1",
-          "unit": "103",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T1-108",
-          "block": "Torre 1",
-          "unit": "108",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T1-104",
-          "block": "Torre 1",
-          "unit": "104",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T1-107",
-          "block": "Torre 1",
-          "unit": "107",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T1-01",
-          "block": "Torre 1",
-          "unit": "01",
+          "unit": "Andar TÉRREO · final 1",
+          "displayName": "Torre 1 · Andar TÉRREO · Final 1 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 217000.0
         },
         {
-          "id": "T1-02",
+          "id": "T1-linha-21",
           "block": "Torre 1",
-          "unit": "02",
+          "unit": "Andar TÉRREO · final 2;5;6;9;10",
+          "displayName": "Torre 1 · Andar TÉRREO · Final 2;5;6;9;10 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 223748.61
         },
         {
-          "id": "T1-05",
+          "id": "T1-linha-22",
           "block": "Torre 1",
-          "unit": "05",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T1-06",
-          "block": "Torre 1",
-          "unit": "06",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T1-09",
-          "block": "Torre 1",
-          "unit": "09",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T1-10",
-          "block": "Torre 1",
-          "unit": "10",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T1-03",
-          "block": "Torre 1",
-          "unit": "03",
+          "unit": "Andar TÉRREO · final 3;8",
+          "displayName": "Torre 1 · Andar TÉRREO · Final 3;8 · TIPO · Vaga PNE",
           "area": 37.5,
           "totalPrice": 238646.93
         },
         {
-          "id": "T1-08",
+          "id": "T1-linha-23",
           "block": "Torre 1",
-          "unit": "08",
-          "area": 37.5,
-          "totalPrice": 238646.93
-        },
-        {
-          "id": "T1-04",
-          "block": "Torre 1",
-          "unit": "04",
+          "unit": "Andar TÉRREO · final 4;7",
+          "displayName": "Torre 1 · Andar TÉRREO · Final 4;7 · TIPO · Vaga PNE",
           "area": 37.15,
           "totalPrice": 236867.56
         },
         {
-          "id": "T1-07",
-          "block": "Torre 1",
-          "unit": "07",
-          "area": 37.15,
-          "totalPrice": 236867.56
-        },
-        {
-          "id": "T2-1301",
+          "id": "T2-linha-01",
           "block": "Torre 2",
-          "unit": "1301",
+          "unit": "Andar 13 · final 1;2;5;6;9;10",
+          "displayName": "Torre 2 · Andar 13 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 250427.09
         },
         {
-          "id": "T2-1302",
+          "id": "T2-linha-02",
           "block": "Torre 2",
-          "unit": "1302",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1305",
-          "block": "Torre 2",
-          "unit": "1305",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1306",
-          "block": "Torre 2",
-          "unit": "1306",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1309",
-          "block": "Torre 2",
-          "unit": "1309",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1310",
-          "block": "Torre 2",
-          "unit": "1310",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1303",
-          "block": "Torre 2",
-          "unit": "1303",
+          "unit": "Andar 13 · final 3;8",
+          "displayName": "Torre 2 · Andar 13 · Final 3;8 · PNE · Vaga PNE",
           "area": 39.03,
           "totalPrice": 258573.81
         },
         {
-          "id": "T2-1308",
+          "id": "T2-linha-03",
           "block": "Torre 2",
-          "unit": "1308",
-          "area": 39.03,
-          "totalPrice": 258573.81
-        },
-        {
-          "id": "T2-1304",
-          "block": "Torre 2",
-          "unit": "1304",
+          "unit": "Andar 13 · final 4;7",
+          "displayName": "Torre 2 · Andar 13 · Final 4;7 · PNE · Vaga PNE",
           "area": 38.68,
           "totalPrice": 256685.5
         },
         {
-          "id": "T2-1307",
+          "id": "T2-linha-04",
           "block": "Torre 2",
-          "unit": "1307",
-          "area": 38.68,
-          "totalPrice": 256685.5
-        },
-        {
-          "id": "T2-1001",
-          "block": "Torre 2",
-          "unit": "1001",
+          "unit": "Andar 10:12 · final 1;2;5;6;9;10",
+          "displayName": "Torre 2 · Andar 10:12 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 250427.09
         },
         {
-          "id": "T2-1002",
+          "id": "T2-linha-05",
           "block": "Torre 2",
-          "unit": "1002",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1005",
-          "block": "Torre 2",
-          "unit": "1005",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1006",
-          "block": "Torre 2",
-          "unit": "1006",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1009",
-          "block": "Torre 2",
-          "unit": "1009",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1010",
-          "block": "Torre 2",
-          "unit": "1010",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1101",
-          "block": "Torre 2",
-          "unit": "1101",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1102",
-          "block": "Torre 2",
-          "unit": "1102",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1105",
-          "block": "Torre 2",
-          "unit": "1105",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1106",
-          "block": "Torre 2",
-          "unit": "1106",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1109",
-          "block": "Torre 2",
-          "unit": "1109",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1110",
-          "block": "Torre 2",
-          "unit": "1110",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1201",
-          "block": "Torre 2",
-          "unit": "1201",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1202",
-          "block": "Torre 2",
-          "unit": "1202",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1205",
-          "block": "Torre 2",
-          "unit": "1205",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1206",
-          "block": "Torre 2",
-          "unit": "1206",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1209",
-          "block": "Torre 2",
-          "unit": "1209",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1210",
-          "block": "Torre 2",
-          "unit": "1210",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T2-1003",
-          "block": "Torre 2",
-          "unit": "1003",
+          "unit": "Andar 10:12 · final 3;8",
+          "displayName": "Torre 2 · Andar 10:12 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 250319.19
         },
         {
-          "id": "T2-1008",
+          "id": "T2-linha-06",
           "block": "Torre 2",
-          "unit": "1008",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T2-1103",
-          "block": "Torre 2",
-          "unit": "1103",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T2-1108",
-          "block": "Torre 2",
-          "unit": "1108",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T2-1203",
-          "block": "Torre 2",
-          "unit": "1203",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T2-1208",
-          "block": "Torre 2",
-          "unit": "1208",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T2-1004",
-          "block": "Torre 2",
-          "unit": "1004",
+          "unit": "Andar 10:12 · final 4;7",
+          "displayName": "Torre 2 · Andar 10:12 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 248430.88
         },
         {
-          "id": "T2-1007",
+          "id": "T2-linha-07",
           "block": "Torre 2",
-          "unit": "1007",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T2-1104",
-          "block": "Torre 2",
-          "unit": "1104",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T2-1107",
-          "block": "Torre 2",
-          "unit": "1107",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T2-1204",
-          "block": "Torre 2",
-          "unit": "1204",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T2-1207",
-          "block": "Torre 2",
-          "unit": "1207",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T2-501",
-          "block": "Torre 2",
-          "unit": "501",
+          "unit": "Andar 05:09 · final 1;2;5;6;9;10",
+          "displayName": "Torre 2 · Andar 05:09 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 246534.26
         },
         {
-          "id": "T2-502",
+          "id": "T2-linha-08",
           "block": "Torre 2",
-          "unit": "502",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-505",
-          "block": "Torre 2",
-          "unit": "505",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-506",
-          "block": "Torre 2",
-          "unit": "506",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-509",
-          "block": "Torre 2",
-          "unit": "509",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-510",
-          "block": "Torre 2",
-          "unit": "510",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-601",
-          "block": "Torre 2",
-          "unit": "601",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-602",
-          "block": "Torre 2",
-          "unit": "602",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-605",
-          "block": "Torre 2",
-          "unit": "605",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-606",
-          "block": "Torre 2",
-          "unit": "606",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-609",
-          "block": "Torre 2",
-          "unit": "609",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-610",
-          "block": "Torre 2",
-          "unit": "610",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-701",
-          "block": "Torre 2",
-          "unit": "701",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-702",
-          "block": "Torre 2",
-          "unit": "702",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-705",
-          "block": "Torre 2",
-          "unit": "705",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-706",
-          "block": "Torre 2",
-          "unit": "706",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-709",
-          "block": "Torre 2",
-          "unit": "709",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-710",
-          "block": "Torre 2",
-          "unit": "710",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-801",
-          "block": "Torre 2",
-          "unit": "801",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-802",
-          "block": "Torre 2",
-          "unit": "802",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-805",
-          "block": "Torre 2",
-          "unit": "805",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-806",
-          "block": "Torre 2",
-          "unit": "806",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-809",
-          "block": "Torre 2",
-          "unit": "809",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-810",
-          "block": "Torre 2",
-          "unit": "810",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-901",
-          "block": "Torre 2",
-          "unit": "901",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-902",
-          "block": "Torre 2",
-          "unit": "902",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-905",
-          "block": "Torre 2",
-          "unit": "905",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-906",
-          "block": "Torre 2",
-          "unit": "906",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-909",
-          "block": "Torre 2",
-          "unit": "909",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-910",
-          "block": "Torre 2",
-          "unit": "910",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T2-503",
-          "block": "Torre 2",
-          "unit": "503",
+          "unit": "Andar 05:09 · final 3;8",
+          "displayName": "Torre 2 · Andar 05:09 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 246428.44
         },
         {
-          "id": "T2-508",
+          "id": "T2-linha-09",
           "block": "Torre 2",
-          "unit": "508",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-603",
-          "block": "Torre 2",
-          "unit": "603",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-608",
-          "block": "Torre 2",
-          "unit": "608",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-703",
-          "block": "Torre 2",
-          "unit": "703",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-708",
-          "block": "Torre 2",
-          "unit": "708",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-803",
-          "block": "Torre 2",
-          "unit": "803",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-808",
-          "block": "Torre 2",
-          "unit": "808",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-903",
-          "block": "Torre 2",
-          "unit": "903",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-908",
-          "block": "Torre 2",
-          "unit": "908",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T2-504",
-          "block": "Torre 2",
-          "unit": "504",
+          "unit": "Andar 05:09 · final 4;7",
+          "displayName": "Torre 2 · Andar 05:09 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 244576.44
         },
         {
-          "id": "T2-507",
+          "id": "T2-linha-10",
           "block": "Torre 2",
-          "unit": "507",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-604",
-          "block": "Torre 2",
-          "unit": "604",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-607",
-          "block": "Torre 2",
-          "unit": "607",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-704",
-          "block": "Torre 2",
-          "unit": "704",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-707",
-          "block": "Torre 2",
-          "unit": "707",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-804",
-          "block": "Torre 2",
-          "unit": "804",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-807",
-          "block": "Torre 2",
-          "unit": "807",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-904",
-          "block": "Torre 2",
-          "unit": "904",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-907",
-          "block": "Torre 2",
-          "unit": "907",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T2-301",
-          "block": "Torre 2",
-          "unit": "301",
+          "unit": "Andar 04:03 · final 1;2;5;6;9;10",
+          "displayName": "Torre 2 · Andar 04:03 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 242641.44
         },
         {
-          "id": "T2-302",
+          "id": "T2-linha-11",
           "block": "Torre 2",
-          "unit": "302",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-305",
-          "block": "Torre 2",
-          "unit": "305",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-306",
-          "block": "Torre 2",
-          "unit": "306",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-309",
-          "block": "Torre 2",
-          "unit": "309",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-310",
-          "block": "Torre 2",
-          "unit": "310",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-401",
-          "block": "Torre 2",
-          "unit": "401",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-402",
-          "block": "Torre 2",
-          "unit": "402",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-405",
-          "block": "Torre 2",
-          "unit": "405",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-406",
-          "block": "Torre 2",
-          "unit": "406",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-409",
-          "block": "Torre 2",
-          "unit": "409",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-410",
-          "block": "Torre 2",
-          "unit": "410",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T2-303",
-          "block": "Torre 2",
-          "unit": "303",
+          "unit": "Andar 04:03 · final 3;8",
+          "displayName": "Torre 2 · Andar 04:03 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 242537.68
         },
         {
-          "id": "T2-308",
+          "id": "T2-linha-12",
           "block": "Torre 2",
-          "unit": "308",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T2-403",
-          "block": "Torre 2",
-          "unit": "403",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T2-408",
-          "block": "Torre 2",
-          "unit": "408",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T2-304",
-          "block": "Torre 2",
-          "unit": "304",
+          "unit": "Andar 04:03 · final 4;7",
+          "displayName": "Torre 2 · Andar 04:03 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 240722.0
         },
         {
-          "id": "T2-307",
+          "id": "T2-linha-13",
           "block": "Torre 2",
-          "unit": "307",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T2-404",
-          "block": "Torre 2",
-          "unit": "404",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T2-407",
-          "block": "Torre 2",
-          "unit": "407",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T2-201",
-          "block": "Torre 2",
-          "unit": "201",
+          "unit": "Andar 02 · final 1;2;5;6;9;10",
+          "displayName": "Torre 2 · Andar 02 · Final 1;2;5;6;9;10 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 227641.44
         },
         {
-          "id": "T2-202",
+          "id": "T2-linha-14",
           "block": "Torre 2",
-          "unit": "202",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-205",
-          "block": "Torre 2",
-          "unit": "205",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-206",
-          "block": "Torre 2",
-          "unit": "206",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-209",
-          "block": "Torre 2",
-          "unit": "209",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-210",
-          "block": "Torre 2",
-          "unit": "210",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-203",
-          "block": "Torre 2",
-          "unit": "203",
+          "unit": "Andar 02 · final 3;8",
+          "displayName": "Torre 2 · Andar 02 · Final 3;8 · TIPO · Vaga MOTO",
           "area": 37.5,
           "totalPrice": 227537.68
         },
         {
-          "id": "T2-208",
+          "id": "T2-linha-15",
           "block": "Torre 2",
-          "unit": "208",
-          "area": 37.5,
-          "totalPrice": 227537.68
-        },
-        {
-          "id": "T2-204",
-          "block": "Torre 2",
-          "unit": "204",
+          "unit": "Andar 02 · final 4;7",
+          "displayName": "Torre 2 · Andar 02 · Final 4;7 · TIPO · Vaga MOTO",
           "area": 37.15,
           "totalPrice": 225722.0
         },
         {
-          "id": "T2-207",
+          "id": "T2-linha-16",
           "block": "Torre 2",
-          "unit": "207",
-          "area": 37.15,
-          "totalPrice": 225722.0
-        },
-        {
-          "id": "T2-101",
-          "block": "Torre 2",
-          "unit": "101",
+          "unit": "Andar 01 · final 1;2;5;6;9;10",
+          "displayName": "Torre 2 · Andar 01 · Final 1;2;5;6;9;10 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 227641.44
         },
         {
-          "id": "T2-102",
+          "id": "T2-linha-17",
           "block": "Torre 2",
-          "unit": "102",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-105",
-          "block": "Torre 2",
-          "unit": "105",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-106",
-          "block": "Torre 2",
-          "unit": "106",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-109",
-          "block": "Torre 2",
-          "unit": "109",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-110",
-          "block": "Torre 2",
-          "unit": "110",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T2-103",
-          "block": "Torre 2",
-          "unit": "103",
+          "unit": "Andar 01 · final 3;8",
+          "displayName": "Torre 2 · Andar 01 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 242537.68
         },
         {
-          "id": "T2-108",
+          "id": "T2-linha-18",
           "block": "Torre 2",
-          "unit": "108",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T2-104",
-          "block": "Torre 2",
-          "unit": "104",
+          "unit": "Andar 01 · final 4;7",
+          "displayName": "Torre 2 · Andar 01 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 240722.0
         },
         {
-          "id": "T2-107",
+          "id": "T2-linha-19",
           "block": "Torre 2",
-          "unit": "107",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T2-01",
-          "block": "Torre 2",
-          "unit": "01",
+          "unit": "Andar TÉRREO · final 1",
+          "displayName": "Torre 2 · Andar TÉRREO · Final 1 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 217000.0
         },
         {
-          "id": "T2-02",
+          "id": "T2-linha-20",
           "block": "Torre 2",
-          "unit": "02",
+          "unit": "Andar TÉRREO · final 2;5;6;9;10",
+          "displayName": "Torre 2 · Andar TÉRREO · Final 2;5;6;9;10 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 223748.61
         },
         {
-          "id": "T2-05",
+          "id": "T2-linha-21",
           "block": "Torre 2",
-          "unit": "05",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T2-06",
-          "block": "Torre 2",
-          "unit": "06",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T2-09",
-          "block": "Torre 2",
-          "unit": "09",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T2-10",
-          "block": "Torre 2",
-          "unit": "10",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T2-03",
-          "block": "Torre 2",
-          "unit": "03",
+          "unit": "Andar TÉRREO · final 3;8",
+          "displayName": "Torre 2 · Andar TÉRREO · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 238646.93
         },
         {
-          "id": "T2-08",
+          "id": "T2-linha-22",
           "block": "Torre 2",
-          "unit": "08",
-          "area": 37.5,
-          "totalPrice": 238646.93
-        },
-        {
-          "id": "T2-04",
-          "block": "Torre 2",
-          "unit": "04",
+          "unit": "Andar TÉRREO · final 4;7",
+          "displayName": "Torre 2 · Andar TÉRREO · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 236867.56
         },
         {
-          "id": "T2-07",
-          "block": "Torre 2",
-          "unit": "07",
-          "area": 37.15,
-          "totalPrice": 236867.56
-        },
-        {
-          "id": "T3-1301",
+          "id": "T3-linha-01",
           "block": "Torre 3",
-          "unit": "1301",
+          "unit": "Andar 13 · final 1;2;5;9;10",
+          "displayName": "Torre 3 · Andar 13 · Final 1;2;5;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 250427.09
         },
         {
-          "id": "T3-1302",
+          "id": "T3-linha-02",
           "block": "Torre 3",
-          "unit": "1302",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1305",
-          "block": "Torre 3",
-          "unit": "1305",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1309",
-          "block": "Torre 3",
-          "unit": "1309",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1310",
-          "block": "Torre 3",
-          "unit": "1310",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1306",
-          "block": "Torre 3",
-          "unit": "1306",
+          "unit": "Andar 13 · final 6",
+          "displayName": "Torre 3 · Andar 13 · Final 6 · PNE · Vaga PNE",
           "area": 39.0,
           "totalPrice": 258411.96
         },
         {
-          "id": "T3-1303",
+          "id": "T3-linha-03",
           "block": "Torre 3",
-          "unit": "1303",
+          "unit": "Andar 13 · final 3;8",
+          "displayName": "Torre 3 · Andar 13 · Final 3;8 · PNE · Vaga PNE",
           "area": 39.03,
           "totalPrice": 258573.81
         },
         {
-          "id": "T3-1308",
+          "id": "T3-linha-04",
           "block": "Torre 3",
-          "unit": "1308",
-          "area": 39.03,
-          "totalPrice": 258573.81
-        },
-        {
-          "id": "T3-1304",
-          "block": "Torre 3",
-          "unit": "1304",
+          "unit": "Andar 13 · final 4;7",
+          "displayName": "Torre 3 · Andar 13 · Final 4;7 · PNE · Vaga PNE",
           "area": 38.68,
           "totalPrice": 256685.5
         },
         {
-          "id": "T3-1307",
+          "id": "T3-linha-05",
           "block": "Torre 3",
-          "unit": "1307",
-          "area": 38.68,
-          "totalPrice": 256685.5
-        },
-        {
-          "id": "T3-1001",
-          "block": "Torre 3",
-          "unit": "1001",
+          "unit": "Andar 10:12 · final 1;2;5;6;9;10",
+          "displayName": "Torre 3 · Andar 10:12 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 250427.09
         },
         {
-          "id": "T3-1002",
+          "id": "T3-linha-06",
           "block": "Torre 3",
-          "unit": "1002",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1005",
-          "block": "Torre 3",
-          "unit": "1005",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1006",
-          "block": "Torre 3",
-          "unit": "1006",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1009",
-          "block": "Torre 3",
-          "unit": "1009",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1010",
-          "block": "Torre 3",
-          "unit": "1010",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1101",
-          "block": "Torre 3",
-          "unit": "1101",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1102",
-          "block": "Torre 3",
-          "unit": "1102",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1105",
-          "block": "Torre 3",
-          "unit": "1105",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1106",
-          "block": "Torre 3",
-          "unit": "1106",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1109",
-          "block": "Torre 3",
-          "unit": "1109",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1110",
-          "block": "Torre 3",
-          "unit": "1110",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1201",
-          "block": "Torre 3",
-          "unit": "1201",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1202",
-          "block": "Torre 3",
-          "unit": "1202",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1205",
-          "block": "Torre 3",
-          "unit": "1205",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1206",
-          "block": "Torre 3",
-          "unit": "1206",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1209",
-          "block": "Torre 3",
-          "unit": "1209",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1210",
-          "block": "Torre 3",
-          "unit": "1210",
-          "area": 37.52,
-          "totalPrice": 250427.09
-        },
-        {
-          "id": "T3-1003",
-          "block": "Torre 3",
-          "unit": "1003",
+          "unit": "Andar 10:12 · final 3;8",
+          "displayName": "Torre 3 · Andar 10:12 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 250319.19
         },
         {
-          "id": "T3-1008",
+          "id": "T3-linha-07",
           "block": "Torre 3",
-          "unit": "1008",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T3-1103",
-          "block": "Torre 3",
-          "unit": "1103",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T3-1108",
-          "block": "Torre 3",
-          "unit": "1108",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T3-1203",
-          "block": "Torre 3",
-          "unit": "1203",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T3-1208",
-          "block": "Torre 3",
-          "unit": "1208",
-          "area": 37.5,
-          "totalPrice": 250319.19
-        },
-        {
-          "id": "T3-1004",
-          "block": "Torre 3",
-          "unit": "1004",
+          "unit": "Andar 10:12 · final 4;7",
+          "displayName": "Torre 3 · Andar 10:12 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 248430.88
         },
         {
-          "id": "T3-1007",
+          "id": "T3-linha-08",
           "block": "Torre 3",
-          "unit": "1007",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T3-1104",
-          "block": "Torre 3",
-          "unit": "1104",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T3-1107",
-          "block": "Torre 3",
-          "unit": "1107",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T3-1204",
-          "block": "Torre 3",
-          "unit": "1204",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T3-1207",
-          "block": "Torre 3",
-          "unit": "1207",
-          "area": 37.15,
-          "totalPrice": 248430.88
-        },
-        {
-          "id": "T3-501",
-          "block": "Torre 3",
-          "unit": "501",
+          "unit": "Andar 05:09 · final 1;2;5;6;9;10",
+          "displayName": "Torre 3 · Andar 05:09 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 246534.26
         },
         {
-          "id": "T3-502",
+          "id": "T3-linha-09",
           "block": "Torre 3",
-          "unit": "502",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-505",
-          "block": "Torre 3",
-          "unit": "505",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-506",
-          "block": "Torre 3",
-          "unit": "506",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-509",
-          "block": "Torre 3",
-          "unit": "509",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-510",
-          "block": "Torre 3",
-          "unit": "510",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-601",
-          "block": "Torre 3",
-          "unit": "601",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-602",
-          "block": "Torre 3",
-          "unit": "602",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-605",
-          "block": "Torre 3",
-          "unit": "605",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-606",
-          "block": "Torre 3",
-          "unit": "606",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-609",
-          "block": "Torre 3",
-          "unit": "609",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-610",
-          "block": "Torre 3",
-          "unit": "610",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-701",
-          "block": "Torre 3",
-          "unit": "701",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-702",
-          "block": "Torre 3",
-          "unit": "702",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-705",
-          "block": "Torre 3",
-          "unit": "705",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-706",
-          "block": "Torre 3",
-          "unit": "706",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-709",
-          "block": "Torre 3",
-          "unit": "709",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-710",
-          "block": "Torre 3",
-          "unit": "710",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-801",
-          "block": "Torre 3",
-          "unit": "801",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-802",
-          "block": "Torre 3",
-          "unit": "802",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-805",
-          "block": "Torre 3",
-          "unit": "805",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-806",
-          "block": "Torre 3",
-          "unit": "806",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-809",
-          "block": "Torre 3",
-          "unit": "809",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-810",
-          "block": "Torre 3",
-          "unit": "810",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-901",
-          "block": "Torre 3",
-          "unit": "901",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-902",
-          "block": "Torre 3",
-          "unit": "902",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-905",
-          "block": "Torre 3",
-          "unit": "905",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-906",
-          "block": "Torre 3",
-          "unit": "906",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-909",
-          "block": "Torre 3",
-          "unit": "909",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-910",
-          "block": "Torre 3",
-          "unit": "910",
-          "area": 37.52,
-          "totalPrice": 246534.26
-        },
-        {
-          "id": "T3-503",
-          "block": "Torre 3",
-          "unit": "503",
+          "unit": "Andar 05:09 · final 3;8",
+          "displayName": "Torre 3 · Andar 05:09 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 246428.44
         },
         {
-          "id": "T3-508",
+          "id": "T3-linha-10",
           "block": "Torre 3",
-          "unit": "508",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-603",
-          "block": "Torre 3",
-          "unit": "603",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-608",
-          "block": "Torre 3",
-          "unit": "608",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-703",
-          "block": "Torre 3",
-          "unit": "703",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-708",
-          "block": "Torre 3",
-          "unit": "708",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-803",
-          "block": "Torre 3",
-          "unit": "803",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-808",
-          "block": "Torre 3",
-          "unit": "808",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-903",
-          "block": "Torre 3",
-          "unit": "903",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-908",
-          "block": "Torre 3",
-          "unit": "908",
-          "area": 37.5,
-          "totalPrice": 246428.44
-        },
-        {
-          "id": "T3-504",
-          "block": "Torre 3",
-          "unit": "504",
+          "unit": "Andar 05:09 · final 4;7",
+          "displayName": "Torre 3 · Andar 05:09 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 244576.44
         },
         {
-          "id": "T3-507",
+          "id": "T3-linha-11",
           "block": "Torre 3",
-          "unit": "507",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-604",
-          "block": "Torre 3",
-          "unit": "604",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-607",
-          "block": "Torre 3",
-          "unit": "607",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-704",
-          "block": "Torre 3",
-          "unit": "704",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-707",
-          "block": "Torre 3",
-          "unit": "707",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-804",
-          "block": "Torre 3",
-          "unit": "804",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-807",
-          "block": "Torre 3",
-          "unit": "807",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-904",
-          "block": "Torre 3",
-          "unit": "904",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-907",
-          "block": "Torre 3",
-          "unit": "907",
-          "area": 37.15,
-          "totalPrice": 244576.44
-        },
-        {
-          "id": "T3-301",
-          "block": "Torre 3",
-          "unit": "301",
+          "unit": "Andar 03:04 · final 1;2;5;6;9;10",
+          "displayName": "Torre 3 · Andar 03:04 · Final 1;2;5;6;9;10 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 242641.44
         },
         {
-          "id": "T3-302",
+          "id": "T3-linha-12",
           "block": "Torre 3",
-          "unit": "302",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-305",
-          "block": "Torre 3",
-          "unit": "305",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-306",
-          "block": "Torre 3",
-          "unit": "306",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-309",
-          "block": "Torre 3",
-          "unit": "309",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-310",
-          "block": "Torre 3",
-          "unit": "310",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-401",
-          "block": "Torre 3",
-          "unit": "401",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-402",
-          "block": "Torre 3",
-          "unit": "402",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-405",
-          "block": "Torre 3",
-          "unit": "405",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-406",
-          "block": "Torre 3",
-          "unit": "406",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-409",
-          "block": "Torre 3",
-          "unit": "409",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-410",
-          "block": "Torre 3",
-          "unit": "410",
-          "area": 37.52,
-          "totalPrice": 242641.44
-        },
-        {
-          "id": "T3-303",
-          "block": "Torre 3",
-          "unit": "303",
+          "unit": "Andar 03:04 · final 3;8",
+          "displayName": "Torre 3 · Andar 03:04 · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 242537.68
         },
         {
-          "id": "T3-308",
+          "id": "T3-linha-13",
           "block": "Torre 3",
-          "unit": "308",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T3-403",
-          "block": "Torre 3",
-          "unit": "403",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T3-408",
-          "block": "Torre 3",
-          "unit": "408",
-          "area": 37.5,
-          "totalPrice": 242537.68
-        },
-        {
-          "id": "T3-304",
-          "block": "Torre 3",
-          "unit": "304",
+          "unit": "Andar 03:04 · final 4;7",
+          "displayName": "Torre 3 · Andar 03:04 · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 240722.0
         },
         {
-          "id": "T3-307",
+          "id": "T3-linha-14",
           "block": "Torre 3",
-          "unit": "307",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T3-404",
-          "block": "Torre 3",
-          "unit": "404",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T3-407",
-          "block": "Torre 3",
-          "unit": "407",
-          "area": 37.15,
-          "totalPrice": 240722.0
-        },
-        {
-          "id": "T3-101",
-          "block": "Torre 3",
-          "unit": "101",
+          "unit": "Andar 01:02 · final 1;2;5;6;9;10",
+          "displayName": "Torre 3 · Andar 01:02 · Final 1;2;5;6;9;10 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 227641.44
         },
         {
-          "id": "T3-102",
+          "id": "T3-linha-15",
           "block": "Torre 3",
-          "unit": "102",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-105",
-          "block": "Torre 3",
-          "unit": "105",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-106",
-          "block": "Torre 3",
-          "unit": "106",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-109",
-          "block": "Torre 3",
-          "unit": "109",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-110",
-          "block": "Torre 3",
-          "unit": "110",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-201",
-          "block": "Torre 3",
-          "unit": "201",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-202",
-          "block": "Torre 3",
-          "unit": "202",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-205",
-          "block": "Torre 3",
-          "unit": "205",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-206",
-          "block": "Torre 3",
-          "unit": "206",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-209",
-          "block": "Torre 3",
-          "unit": "209",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-210",
-          "block": "Torre 3",
-          "unit": "210",
-          "area": 37.52,
-          "totalPrice": 227641.44
-        },
-        {
-          "id": "T3-103",
-          "block": "Torre 3",
-          "unit": "103",
+          "unit": "Andar 01:02 · final 3;8",
+          "displayName": "Torre 3 · Andar 01:02 · Final 3;8 · TIPO · Vaga MOTO",
           "area": 37.5,
           "totalPrice": 227537.68
         },
         {
-          "id": "T3-108",
+          "id": "T3-linha-16",
           "block": "Torre 3",
-          "unit": "108",
-          "area": 37.5,
-          "totalPrice": 227537.68
-        },
-        {
-          "id": "T3-203",
-          "block": "Torre 3",
-          "unit": "203",
-          "area": 37.5,
-          "totalPrice": 227537.68
-        },
-        {
-          "id": "T3-208",
-          "block": "Torre 3",
-          "unit": "208",
-          "area": 37.5,
-          "totalPrice": 227537.68
-        },
-        {
-          "id": "T3-104",
-          "block": "Torre 3",
-          "unit": "104",
+          "unit": "Andar 01:02 · final 4;7",
+          "displayName": "Torre 3 · Andar 01:02 · Final 4;7 · TIPO · Vaga MOTO",
           "area": 37.15,
           "totalPrice": 225722.0
         },
         {
-          "id": "T3-107",
+          "id": "T3-linha-17",
           "block": "Torre 3",
-          "unit": "107",
-          "area": 37.15,
-          "totalPrice": 225722.0
-        },
-        {
-          "id": "T3-204",
-          "block": "Torre 3",
-          "unit": "204",
-          "area": 37.15,
-          "totalPrice": 225722.0
-        },
-        {
-          "id": "T3-207",
-          "block": "Torre 3",
-          "unit": "207",
-          "area": 37.15,
-          "totalPrice": 225722.0
-        },
-        {
-          "id": "T3-01",
-          "block": "Torre 3",
-          "unit": "01",
+          "unit": "Andar TÉRREO · final 1",
+          "displayName": "Torre 3 · Andar TÉRREO · Final 1 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 217000.0
         },
         {
-          "id": "T3-02",
+          "id": "T3-linha-18",
           "block": "Torre 3",
-          "unit": "02",
+          "unit": "Andar TÉRREO · final 2;5;9;10",
+          "displayName": "Torre 3 · Andar TÉRREO · Final 2;5;9;10 · TIPO · Vaga MOTO",
           "area": 37.52,
           "totalPrice": 223748.61
         },
         {
-          "id": "T3-05",
+          "id": "T3-linha-19",
           "block": "Torre 3",
-          "unit": "05",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T3-09",
-          "block": "Torre 3",
-          "unit": "09",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T3-10",
-          "block": "Torre 3",
-          "unit": "10",
-          "area": 37.52,
-          "totalPrice": 223748.61
-        },
-        {
-          "id": "T3-06",
-          "block": "Torre 3",
-          "unit": "06",
+          "unit": "Andar TÉRREO · final 6",
+          "displayName": "Torre 3 · Andar TÉRREO · Final 6 · TIPO · Vaga CARRO",
           "area": 37.52,
           "totalPrice": 238748.61
         },
         {
-          "id": "T3-03",
+          "id": "T3-linha-20",
           "block": "Torre 3",
-          "unit": "03",
+          "unit": "Andar TÉRREO · final 3;8",
+          "displayName": "Torre 3 · Andar TÉRREO · Final 3;8 · TIPO · Vaga CARRO",
           "area": 37.5,
           "totalPrice": 238646.93
         },
         {
-          "id": "T3-08",
+          "id": "T3-linha-21",
           "block": "Torre 3",
-          "unit": "08",
-          "area": 37.5,
-          "totalPrice": 238646.93
-        },
-        {
-          "id": "T3-04",
-          "block": "Torre 3",
-          "unit": "04",
-          "area": 37.15,
-          "totalPrice": 236867.56
-        },
-        {
-          "id": "T3-07",
-          "block": "Torre 3",
-          "unit": "07",
+          "unit": "Andar TÉRREO · final 4;7",
+          "displayName": "Torre 3 · Andar TÉRREO · Final 4;7 · TIPO · Vaga CARRO",
           "area": 37.15,
           "totalPrice": 236867.56
         }
