@@ -1,20 +1,17 @@
 Relatório de validação do catálogo de unidades
-Data: 27/11/2026 15:17:57
+Data: 01/12/2026 17:35:27
 PDFs processados (6):
-  - Unidades_Vitta.pdf
+  - Vitta_Ferraz_dez.pdf
   - arte_campo_limpo.pdf
   - flow.pdf
   - sense.pdf
   - urban.pdf
   - vila_marina.pdf
-Total de unidades: 710
-Total de avisos: 79
+Total de unidades: 658
+Total de avisos: 76
 
 Avisos:
-  - Unidades_Vitta.pdf: unidade 01-01-134 — valor total R$ 265.105,87 difere da soma das parcelas R$ 265.106,05 (sinal R$ 100,00 + comissão R$ 13.785,51 + 48x R$ 815,33 + financiamento R$ 212.084,70; diferença R$ 0,18)
-  - Unidades_Vitta.pdf: unidade 02-01-110 — valor total R$ 255.298,47 difere da soma das parcelas R$ 255.298,62 (sinal R$ 100,00 + comissão R$ 13.275,52 + 48x R$ 785,09 + financiamento R$ 204.238,78; diferença R$ 0,15)
-  - Unidades_Vitta.pdf: unidade 03-01-134 — valor total R$ 265.105,87 difere da soma das parcelas R$ 265.106,05 (sinal R$ 100,00 + comissão R$ 13.785,51 + 48x R$ 815,33 + financiamento R$ 212.084,70; diferença R$ 0,18)
-  - Unidades_Vitta.pdf: unidade 03-01-137 — valor total R$ 265.105,87 difere da soma das parcelas R$ 265.106,05 (sinal R$ 100,00 + comissão R$ 13.785,51 + 48x R$ 815,33 + financiamento R$ 212.084,70; diferença R$ 0,18)
+  - Vitta_Ferraz_dez.pdf: nenhuma unidade válida encontrada
   - arte_campo_limpo.pdf: unidade A-ÚNICA-2 — valor total R$ 345.741,99 difere da soma das parcelas R$ 345.741,83 (sinal R$ 100,00 + comissão R$ 20.744,52 + 36x R$ 1.341,77 + financiamento R$ 276.593,59; diferença R$ 0,16)
   - arte_campo_limpo.pdf: unidade A-ÚNICA-3 — valor total R$ 345.741,99 difere da soma das parcelas R$ 345.741,83 (sinal R$ 100,00 + comissão R$ 20.744,52 + 36x R$ 1.341,77 + financiamento R$ 276.593,59; diferença R$ 0,16)
   - arte_campo_limpo.pdf: unidade A-ÚNICA-6 — valor total R$ 345.741,99 difere da soma das parcelas R$ 345.741,83 (sinal R$ 100,00 + comissão R$ 20.744,52 + 36x R$ 1.341,77 + financiamento R$ 276.593,59; diferença R$ 0,16)
