@@ -57,7 +57,7 @@ export function SupportBenefitsForm({
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(240px,0.8fr)]">
+      <div className="grid gap-6">
         <div>
           <h3 className="analysis-subtitle">Subsídios do governo</h3>
           <div className="grid gap-4 sm:grid-cols-2">
