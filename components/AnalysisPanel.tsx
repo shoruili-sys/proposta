@@ -151,7 +151,7 @@ export function AnalysisPanel({
             <MetricRow label="Valor nominal de tabela" value={metrics.tableValue > 0 ? formatCurrency(metrics.tableValue) : '—'} />
             <MetricRow label="Proposta original" value={originalTotal > 0 ? formatCurrency(originalTotal) : '—'} />
             <MetricRow label="Total das séries" value={formatCurrency(metrics.seriesTotalValue)} />
-            <MetricRow label="Subsídios · MCMV + Casa Paulista" value={`− ${formatCurrency(metrics.subsidyValue)}`} />
+            <MetricRow label="Subsídio aplicado às mensais" value={formatCurrency(metrics.subsidyValue)} />
             <MetricRow label="Valor líquido da proposta" value={formatCurrency(metrics.totalValue)} emphasis />
             <MetricRow label="Financiamento aprovado" value={formatCurrency(metrics.financingValue)} />
             <MetricRow label="FGTS aplicado" value={`− ${formatCurrency(metrics.fgtsValue)}`} />

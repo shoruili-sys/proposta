@@ -64,6 +64,39 @@ export function applyDiscount(
   });
 }
 
+export function applyGovernmentSubsidies(series: PaymentSeries[], subsidyValue: number): PaymentSeries[] {
+  if (subsidyValue <= 0) return series;
+
+  const targets = series.filter((item) => item.type === 'MENSAIS');
+  if (targets.length === 0) return series;
+
+  const totals = targets.map((item) => {
+    const quantity = Math.max(1, parseNumericInput(item.quantity));
+    return quantity * parseNumericInput(item.value);
+  });
+  const monthlyTotal = totals.reduce((sum, value) => sum + value, 0);
+  if (monthlyTotal <= 0) return series;
+
+  const applied = Math.min(subsidyValue, monthlyTotal);
+  const desiredTotal = monthlyTotal - applied;
+  const desiredBySeries = totals.map((value) => (desiredTotal * value) / monthlyTotal);
+  const quantities = targets.map((item) => Math.max(1, parseNumericInput(item.quantity)));
+  const values = desiredBySeries.map((value, index) => round2(value / quantities[index]));
+
+  const actualTotal = values.reduce((sum, value, index) => sum + value * quantities[index], 0);
+  const difference = desiredTotal - actualTotal;
+  if (targets.length > 0 && Math.abs(difference) >= 0.005) {
+    const last = targets.length - 1;
+    values[last] = round2(values[last] + difference / quantities[last]);
+  }
+
+  const subsidizedById = new Map(targets.map((item, index) => [item.id, toBrazilianNumber(values[index])]));
+  return series.map((item) => {
+    const value = subsidizedById.get(item.id);
+    return value === undefined ? item : { ...item, value };
+  });
+}
+
 export function getTotal(series: PaymentSeries[]): number {
   return series.reduce((sum, item) => sum + getSeriesTotal(item), 0);
 }

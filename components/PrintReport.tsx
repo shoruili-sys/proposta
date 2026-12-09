@@ -128,8 +128,8 @@ export function PrintReport({
               <td className="num">100,00%</td>
             </tr>
             <tr>
-              <td colSpan={4}>Subsídios MCMV + Casa Paulista</td>
-              <td className="num">− {formatCurrency(metrics.subsidyValue)}</td>
+              <td colSpan={4}>Subsídio aplicado às mensais · MCMV + Casa Paulista</td>
+              <td className="num">{formatCurrency(metrics.subsidyValue)}</td>
               <td className="num">—</td>
             </tr>
             <tr>
@@ -146,7 +146,7 @@ export function PrintReport({
         <dl className="print-summary">
           <div><dt>Valor nominal de tabela</dt><dd>{formatCurrency(metrics.tableValue)}</dd></div>
           <div><dt>Total das séries</dt><dd>{formatCurrency(displayTotal)}</dd></div>
-          <div><dt>Subsídios MCMV + Casa Paulista</dt><dd>− {formatCurrency(metrics.subsidyValue)}</dd></div>
+          <div><dt>Subsídio aplicado às mensais</dt><dd>{formatCurrency(metrics.subsidyValue)}</dd></div>
           <div><dt>Valor líquido da proposta</dt><dd>{formatCurrency(metrics.totalValue)}</dd></div>
           <div><dt>Financiamento aprovado</dt><dd>{formatCurrency(metrics.financingValue)}</dd></div>
           <div><dt>FGTS aplicado</dt><dd>− {formatCurrency(metrics.fgtsValue)}</dd></div>

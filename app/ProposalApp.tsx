@@ -15,7 +15,7 @@ import unitsData from '@/data/units.json';
 import type { CatalogDevelopment } from '@/types/catalog';
 import type { AnalysisResult, Discount, PaymentSeries, ProposalData, UnitData } from '@/types/proposal';
 import { analyzeProposal, calculateMetrics, validateProposal } from '@/utils/calculations';
-import { applyDiscount, getDiscountValue } from '@/utils/discount';
+import { applyDiscount, applyGovernmentSubsidies, getDiscountValue } from '@/utils/discount';
 import { formatCurrency, parseNumericInput } from '@/utils/format';
 import {
   clearDraft,
@@ -85,13 +85,22 @@ export default function App() {
     [criteria, catalogTermLimit],
   );
 
-  // A proposta original nunca é alterada pelo desconto: a simulação é derivada.
-  const series = useMemo(() => applyDiscount(proposal.series, discount), [proposal.series, discount]);
+  // Subsídios e desconto são derivados: os valores mensais originais permanecem no rascunho.
+  const subsidizedSeries = useMemo(() => {
+    const subsidyValue =
+      parseNumericInput(proposal.governmentSubsidies.mcmv) +
+      parseNumericInput(proposal.governmentSubsidies.casaPaulista);
+    return applyGovernmentSubsidies(proposal.series, subsidyValue);
+  }, [proposal.series, proposal.governmentSubsidies]);
+  const series = useMemo(
+    () => applyDiscount(subsidizedSeries, discount, subsidizedSeries),
+    [subsidizedSeries, discount],
+  );
   const displayProposal = useMemo<ProposalData>(() => ({ ...proposal, series }), [proposal, series]);
-  const metrics = useMemo(() => calculateMetrics(displayProposal), [displayProposal]);
+  const metrics = useMemo(() => calculateMetrics(displayProposal, { subsidiesAppliedToSeries: true }), [displayProposal]);
   const originalMetrics = useMemo(() => calculateMetrics(proposal), [proposal]);
-  const originalTotal = originalMetrics.totalValue;
-  const discountValue = useMemo(() => getDiscountValue(proposal.series, discount), [proposal.series, discount]);
+  const originalTotal = originalMetrics.seriesTotalValue;
+  const discountValue = useMemo(() => getDiscountValue(subsidizedSeries, discount), [subsidizedSeries, discount]);
 
   const clearResult = useCallback(() => {
     setResult(null);

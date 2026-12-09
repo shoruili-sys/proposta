@@ -15,12 +15,15 @@ export const getSeriesTotal = (series: PaymentSeries) =>
 
 const percentageOf = (part: number, total: number) => (total > 0 ? (part / total) * 100 : 0);
 
-export function calculateMetrics(data: ProposalData): ProposalMetrics {
+export function calculateMetrics(
+  data: ProposalData,
+  options: { subsidiesAppliedToSeries?: boolean } = {},
+): ProposalMetrics {
   const seriesTotalValue = data.series.reduce((sum, series) => sum + getSeriesTotal(series), 0);
   const subsidyValue =
     parseNumericInput(data.governmentSubsidies.mcmv) +
     parseNumericInput(data.governmentSubsidies.casaPaulista);
-  const totalValue = seriesTotalValue - subsidyValue;
+  const totalValue = options.subsidiesAppliedToSeries ? seriesTotalValue : seriesTotalValue - subsidyValue;
   const area = parseNumericInput(data.area);
   const tableTotal = parseNumericInput(data.tableTotal);
   const tableValue = tableTotal > 0 ? tableTotal : area * parseNumericInput(data.pricePerM2);
@@ -83,15 +86,17 @@ export function validateProposal(data: ProposalData): string[] {
   }
   if (data.series.length === 0) errors.push('Adicione pelo menos uma série de pagamento.');
 
-  const seriesTotalValue = data.series.reduce((sum, series) => sum + getSeriesTotal(series), 0);
   const subsidyValue =
     parseNumericInput(data.governmentSubsidies.mcmv) +
     parseNumericInput(data.governmentSubsidies.casaPaulista);
   if (parseNumericInput(data.governmentSubsidies.mcmv) < 0 || parseNumericInput(data.governmentSubsidies.casaPaulista) < 0) {
     errors.push('Os valores de subsídio não podem ser negativos.');
   }
-  if (subsidyValue > seriesTotalValue) {
-    errors.push('O total dos subsídios não pode exceder o total das séries de pagamento.');
+  const monthlyValue = data.series
+    .filter((series) => series.type === 'MENSAIS')
+    .reduce((sum, series) => sum + getSeriesTotal(series), 0);
+  if (subsidyValue > monthlyValue) {
+    errors.push('O total dos subsídios não pode exceder o total das parcelas mensais.');
   }
 
   const financingValue = data.series

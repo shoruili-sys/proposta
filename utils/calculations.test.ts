@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ANALYSIS_CRITERIA } from '@/config/analysisCriteria';
 import type { PaymentSeries, ProposalData } from '@/types/proposal';
 import { analyzeProposal, calculateMetrics, validateProposal } from '@/utils/calculations';
-import { applyDiscount, getDiscountValue, getTotal } from '@/utils/discount';
+import { applyDiscount, applyGovernmentSubsidies, getDiscountValue, getTotal } from '@/utils/discount';
 import { formatDecimalInput, monthsInclusive, parseNumericInput } from '@/utils/format';
 
 const series = (
@@ -112,7 +112,7 @@ describe('aprovação e validação', () => {
     };
 
     const errors = validateProposal(proposal);
-    expect(errors).toContain('O total dos subsídios não pode exceder o total das séries de pagamento.');
+    expect(errors).toContain('O total dos subsídios não pode exceder o total das parcelas mensais.');
     expect(errors).toContain('O valor do FGTS não pode exceder o total do financiamento.');
   });
 
@@ -176,6 +176,21 @@ describe('aprovação e validação', () => {
       series: [series('1', 'CHAVES', '2030-01', '1', '10.000')],
     };
     expect(validateProposal(invalid)).toContain('Somente o financiamento pode começar após o mês de entrega.');
+  });
+});
+
+describe('subsídios governamentais', () => {
+  it('reduz proporcionalmente o valor das parcelas mensais', () => {
+    const monthly = [
+      series('1', 'MENSAIS', '2026-01', '2', '2.000'),
+      series('2', 'MENSAIS', '2026-03', '2', '1.000'),
+    ];
+
+    const subsidized = applyGovernmentSubsidies(monthly, 3000);
+
+    expect(subsidized.map((item) => item.value)).toEqual(['1000,00', '500,00']);
+    expect(getTotal(subsidized)).toBeCloseTo(3000, 2);
+    expect(monthly.map((item) => item.value)).toEqual(['2.000', '1.000']);
   });
 });
 
