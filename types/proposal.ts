@@ -1,7 +1,9 @@
 export const SERIES_TYPES = [
   'ATO',
+  'ATV_CONTRATO',
   'SINAL',
   'MENSAIS',
+  'SEMESTRAIS',
   'ANUAIS',
   'CHAVES',
   'FINANCIAMENTO',
@@ -28,6 +30,12 @@ export interface UnitData {
 
 export interface ProposalData extends UnitData {
   series: PaymentSeries[];
+  governmentSubsidies: {
+    mcmv: string;
+    casaPaulista: string;
+  };
+  useFgts: boolean;
+  fgtsValue: string;
 }
 
 export type DiscountMode = 'percent' | 'value';
@@ -40,7 +48,12 @@ export interface Discount {
 }
 
 export interface ProposalMetrics {
+  seriesTotalValue: number;
+  subsidyValue: number;
   totalValue: number;
+  financingValue: number;
+  fgtsValue: number;
+  netFinancingValue: number;
   tableValue: number;
   nominalDifference: number;
   nominalDifferencePercentage: number;

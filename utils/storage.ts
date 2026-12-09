@@ -76,6 +76,7 @@ function normalizeSeries(value: unknown): PaymentSeries | null {
 function normalizeProposal(value: unknown): ProposalData | null {
   if (!isRecord(value) || !Array.isArray(value.series)) return null;
   const series = value.series.map(normalizeSeries).filter((item): item is PaymentSeries => item !== null);
+  const governmentSubsidies = isRecord(value.governmentSubsidies) ? value.governmentSubsidies : {};
 
   return {
     unit: asString(value.unit),
@@ -84,6 +85,12 @@ function normalizeProposal(value: unknown): ProposalData | null {
     pricePerM2: asString(value.pricePerM2),
     tableTotal: asString(value.tableTotal),
     series,
+    governmentSubsidies: {
+      mcmv: asString(governmentSubsidies.mcmv),
+      casaPaulista: asString(governmentSubsidies.casaPaulista),
+    },
+    useFgts: value.useFgts === true,
+    fgtsValue: asString(value.fgtsValue),
   };
 }
 

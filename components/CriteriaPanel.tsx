@@ -23,7 +23,7 @@ const fields: {
   {
     key: 'minCashCapturePercentage',
     label: 'Captação à vista mínima (%)',
-    hint: 'Soma das séries de ato dividida pelo total da proposta.',
+    hint: 'Soma das séries de ato dividida pelo total das séries de pagamento.',
     min: 0,
     step: '0.01',
   },

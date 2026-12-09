@@ -10,6 +10,9 @@ const proposal: ProposalData = {
   area: '100',
   pricePerM2: '1.000',
   tableTotal: '',
+  governmentSubsidies: { mcmv: '', casaPaulista: '' },
+  useFgts: false,
+  fgtsValue: '',
   series: [{ id: '1', type: 'ATO', startDate: '2026-01', quantity: '1', value: '5.000' }],
 };
 
@@ -41,6 +44,27 @@ describe('exportação para auditoria', () => {
     expect(csv).toContain('"Prazo da proposta";"18 meses";"18 meses"');
     expect(csv).toContain('"ATO";"01/2026";"1"');
     expect(csv).toContain('"Captação à vista"');
+  });
+
+  it('exporta subsídios e financiamento líquido após FGTS', () => {
+    const supportedProposal: ProposalData = {
+      ...proposal,
+      governmentSubsidies: { mcmv: '10.000', casaPaulista: '' },
+      useFgts: true,
+      fgtsValue: '14.000',
+      series: [{ id: '1', type: 'FINANCIAMENTO', startDate: '2026-01', quantity: '1', value: '194.000' }],
+    };
+    const metrics = calculateMetrics(supportedProposal);
+    const csv = buildCsvExport({
+      ...payload(),
+      proposal: supportedProposal,
+      series: supportedProposal.series,
+      metrics,
+      result: analyzeProposal(supportedProposal),
+    });
+
+    expect(csv).toContain('"Subsídios governamentais";"10.000,00"');
+    expect(csv).toContain('"Financiamento após FGTS";"180.000,00"');
   });
 
   it('neutraliza fórmulas e normaliza nomes de arquivo', () => {

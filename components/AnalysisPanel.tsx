@@ -54,9 +54,9 @@ export function AnalysisPanel({
 
   const baseCriteria: Omit<CriterionRow, 'passed'>[] = [
     { id: 'proposalTerm', label: 'Prazo da proposta', proposal: metrics.proposalTermMonths, limit: criteria.maxFinancingTermMonths, comparison: 'max', unit: 'months', explanation: 'Meses entre o início da primeira série (de qualquer tipo) e a entrega, incluindo os dois meses.' },
-    { id: 'cashCapture', label: 'Captação à vista', proposal: metrics.cashCapturePercentage, limit: criteria.minCashCapturePercentage, comparison: 'min', unit: 'percentage', explanation: 'Soma das séries de ato dividida pelo valor total da proposta.' },
+    { id: 'cashCapture', label: 'Captação à vista', proposal: metrics.cashCapturePercentage, limit: criteria.minCashCapturePercentage, comparison: 'min', unit: 'percentage', explanation: 'Soma das séries de ato dividida pelo total das séries de pagamento.' },
     { id: 'preDeliveryCapture', label: 'Captação até habite-se − 1', proposal: metrics.preDeliveryCapturePercentage, limit: criteria.minPreDeliveryCapturePercentage, comparison: 'min', unit: 'percentage', explanation: 'Pagamentos anteriores ao mês da entrega, exceto financiamento.' },
-    { id: 'monthlyCapture', label: 'Captação mensal', proposal: metrics.monthlyCapturePercentage, limit: criteria.minMonthlyCapturePercentage, comparison: 'min', unit: 'percentage', explanation: 'Soma das parcelas mensais, sem multiplicar pela quantidade, sobre o total.' },
+    { id: 'monthlyCapture', label: 'Captação mensal', proposal: metrics.monthlyCapturePercentage, limit: criteria.minMonthlyCapturePercentage, comparison: 'min', unit: 'percentage', explanation: 'Soma das parcelas mensais, sem multiplicar pela quantidade, sobre o total das séries.' },
   ];
 
   const criterionRows: CriterionRow[] = baseCriteria.map((criterion) => {
@@ -144,13 +144,18 @@ export function AnalysisPanel({
         </section>
       )}
 
-      {(result || discount) && (
+      {(result || discount || metrics.subsidyValue > 0 || metrics.fgtsValue > 0) && (
         <section className="analysis-section" aria-labelledby="comparison-title">
           <h3 id="comparison-title" className="analysis-subtitle">Tabela comparativa</h3>
           <dl>
             <MetricRow label="Valor nominal de tabela" value={metrics.tableValue > 0 ? formatCurrency(metrics.tableValue) : '—'} />
             <MetricRow label="Proposta original" value={originalTotal > 0 ? formatCurrency(originalTotal) : '—'} />
-            <MetricRow label="Total da proposta" value={metrics.totalValue > 0 ? formatCurrency(metrics.totalValue) : '—'} emphasis />
+            <MetricRow label="Total das séries" value={formatCurrency(metrics.seriesTotalValue)} />
+            <MetricRow label="Subsídios · MCMV + Casa Paulista" value={`− ${formatCurrency(metrics.subsidyValue)}`} />
+            <MetricRow label="Valor líquido da proposta" value={formatCurrency(metrics.totalValue)} emphasis />
+            <MetricRow label="Financiamento aprovado" value={formatCurrency(metrics.financingValue)} />
+            <MetricRow label="FGTS aplicado" value={`− ${formatCurrency(metrics.fgtsValue)}`} />
+            <MetricRow label="Financiamento após FGTS" value={formatCurrency(metrics.netFinancingValue)} emphasis />
             <MetricRow label="Diferença nominal" value={metrics.tableValue > 0 && metrics.totalValue > 0 ? `${formatCurrency(metrics.nominalDifference)} (${formatPercentage(metrics.nominalDifferencePercentage)})` : '—'} />
             <MetricRow label="Valor da proposta por m²" value={metrics.proposalValuePerM2 > 0 ? formatCurrency(metrics.proposalValuePerM2) : '—'} />
             <MetricRow label="Entrada · ato + sinal" value={formatPercentage(metrics.entryPercentage)} />

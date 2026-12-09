@@ -27,6 +27,9 @@ const proposal: ProposalData = {
   area: '37,52',
   pricePerM2: '6.898,92',
   tableTotal: '258.867,27',
+  governmentSubsidies: { mcmv: '', casaPaulista: '' },
+  useFgts: false,
+  fgtsValue: '',
   series: [{ id: '1', type: 'ATO', startDate: '2026-05', quantity: '1', value: '12.943,36' }],
 };
 
@@ -40,6 +43,32 @@ afterEach(() => {
 });
 
 describe('persistência local', () => {
+  it('preenche benefícios vazios ao restaurar rascunhos antigos', () => {
+    store.set('simulador-proposta:rascunho:v1', JSON.stringify({
+      proposal: {
+        unit: 'A-101', deliveryDate: '2027-06-15', area: '100', pricePerM2: '1.000', tableTotal: '',
+        series: [{ id: '1', type: 'ATO', startDate: '2026-01', quantity: '1', value: '5.000' }],
+      },
+    }));
+
+    expect(loadDraft()?.proposal.governmentSubsidies).toEqual({ mcmv: '', casaPaulista: '' });
+    expect(loadDraft()?.proposal.useFgts).toBe(false);
+    expect(loadDraft()?.proposal.fgtsValue).toBe('');
+  });
+
+  it('restaura Atv. Contrato e Semestrais como tipos de série válidos', () => {
+    const proposalWithNewSeries: ProposalData = {
+      ...proposal,
+      series: [
+        { ...proposal.series[0], type: 'ATV_CONTRATO' },
+        { ...proposal.series[0], id: '2', type: 'SEMESTRAIS' },
+      ],
+    };
+    saveDraft({ proposal: proposalWithNewSeries, discount: null, criteria: ANALYSIS_CRITERIA });
+
+    expect(loadDraft()?.proposal).toEqual(proposalWithNewSeries);
+  });
+
   it('restaura rascunho com desconto e critérios', () => {
     const criteria = { ...ANALYSIS_CRITERIA, maxFinancingTermMonths: 24 };
     saveDraft({

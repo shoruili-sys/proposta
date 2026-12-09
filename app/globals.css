@@ -278,6 +278,23 @@
     font-size: 14px;
   }
 
+  .funding-checkbox {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    color: oklch(var(--ink));
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 560;
+  }
+
+  .funding-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: oklch(var(--mint));
+  }
+
   .button-primary,
   .button-secondary,
   .button-ghost,

@@ -16,7 +16,11 @@ export const getSeriesTotal = (series: PaymentSeries) =>
 const percentageOf = (part: number, total: number) => (total > 0 ? (part / total) * 100 : 0);
 
 export function calculateMetrics(data: ProposalData): ProposalMetrics {
-  const totalValue = data.series.reduce((sum, series) => sum + getSeriesTotal(series), 0);
+  const seriesTotalValue = data.series.reduce((sum, series) => sum + getSeriesTotal(series), 0);
+  const subsidyValue =
+    parseNumericInput(data.governmentSubsidies.mcmv) +
+    parseNumericInput(data.governmentSubsidies.casaPaulista);
+  const totalValue = seriesTotalValue - subsidyValue;
   const area = parseNumericInput(data.area);
   const tableTotal = parseNumericInput(data.tableTotal);
   const tableValue = tableTotal > 0 ? tableTotal : area * parseNumericInput(data.pricePerM2);
@@ -31,7 +35,10 @@ export function calculateMetrics(data: ProposalData): ProposalMetrics {
   const sumMatching = (predicate: (series: PaymentSeries) => boolean) =>
     data.series.filter(predicate).reduce((sum, series) => sum + getSeriesTotal(series), 0);
 
-  const cashValue = sumMatching((series) => series.type === 'ATO');
+  const financingValue = sumMatching((series) => series.type === 'FINANCIAMENTO');
+  const fgtsValue = data.useFgts ? parseNumericInput(data.fgtsValue) : 0;
+  const netFinancingValue = financingValue - fgtsValue;
+  const cashValue = sumMatching((series) => series.type === 'ATO' || series.type === 'ATV_CONTRATO');
   const entryValue = cashValue + sumMatching((series) => series.type === 'SINAL');
   const preDeliveryValue = sumMatching(
     (series) => series.type !== 'FINANCIAMENTO' && series.startDate < deliveryMonth,
@@ -46,17 +53,22 @@ export function calculateMetrics(data: ProposalData): ProposalMetrics {
   const nominalDifference = totalValue - tableValue;
 
   return {
+    seriesTotalValue,
+    subsidyValue,
     totalValue,
+    financingValue,
+    fgtsValue,
+    netFinancingValue,
     tableValue,
     nominalDifference,
     nominalDifferencePercentage: percentageOf(nominalDifference, tableValue),
     proposalValuePerM2: area > 0 ? totalValue / area : 0,
-    cashCapturePercentage: percentageOf(cashValue, totalValue),
-    entryPercentage: percentageOf(entryValue, totalValue),
-    preDeliveryCapturePercentage: percentageOf(preDeliveryValue, totalValue),
-    captureUntilDeliveryPercentage: percentageOf(untilDeliveryValue, totalValue),
-    captureAfterDeliveryPercentage: percentageOf(totalValue - untilDeliveryValue, totalValue),
-    monthlyCapturePercentage: percentageOf(monthlyInstallments, totalValue),
+    cashCapturePercentage: percentageOf(cashValue, seriesTotalValue),
+    entryPercentage: percentageOf(entryValue, seriesTotalValue),
+    preDeliveryCapturePercentage: percentageOf(preDeliveryValue, seriesTotalValue),
+    captureUntilDeliveryPercentage: percentageOf(untilDeliveryValue, seriesTotalValue),
+    captureAfterDeliveryPercentage: percentageOf(seriesTotalValue - untilDeliveryValue, seriesTotalValue),
+    monthlyCapturePercentage: percentageOf(monthlyInstallments, seriesTotalValue),
     proposalTermMonths,
   };
 }
@@ -70,6 +82,26 @@ export function validateProposal(data: ProposalData): string[] {
     errors.push('O valor de tabela por m² deve ser maior que zero.');
   }
   if (data.series.length === 0) errors.push('Adicione pelo menos uma série de pagamento.');
+
+  const seriesTotalValue = data.series.reduce((sum, series) => sum + getSeriesTotal(series), 0);
+  const subsidyValue =
+    parseNumericInput(data.governmentSubsidies.mcmv) +
+    parseNumericInput(data.governmentSubsidies.casaPaulista);
+  if (parseNumericInput(data.governmentSubsidies.mcmv) < 0 || parseNumericInput(data.governmentSubsidies.casaPaulista) < 0) {
+    errors.push('Os valores de subsídio não podem ser negativos.');
+  }
+  if (subsidyValue > seriesTotalValue) {
+    errors.push('O total dos subsídios não pode exceder o total das séries de pagamento.');
+  }
+
+  const financingValue = data.series
+    .filter((series) => series.type === 'FINANCIAMENTO')
+    .reduce((sum, series) => sum + getSeriesTotal(series), 0);
+  const fgtsValue = data.useFgts ? parseNumericInput(data.fgtsValue) : 0;
+  if (data.useFgts && fgtsValue <= 0) errors.push('Informe um valor de FGTS maior que zero.');
+  if (data.useFgts && fgtsValue > financingValue) {
+    errors.push('O valor do FGTS não pode exceder o total do financiamento.');
+  }
 
   data.series.forEach((series, index) => {
     const label = `Série ${index + 1}`;
@@ -117,7 +149,7 @@ export function analyzeProposal(
       unit: 'percentage',
       comparison: 'min',
       passed: metrics.cashCapturePercentage + COMPARISON_EPSILON >= criteriaLimits.minCashCapturePercentage,
-      explanation: 'Soma das séries de ato dividida pelo valor total da proposta.',
+      explanation: 'Soma das séries de ato dividida pelo total das séries de pagamento.',
     },
     {
       id: 'preDeliveryCapture',
@@ -141,7 +173,7 @@ export function analyzeProposal(
       passed:
         metrics.monthlyCapturePercentage + COMPARISON_EPSILON >=
         criteriaLimits.minMonthlyCapturePercentage,
-      explanation: 'Soma das parcelas mensais, sem multiplicar pela quantidade, sobre o total.',
+      explanation: 'Soma das parcelas mensais, sem multiplicar pela quantidade, sobre o total das séries.',
     },
   ];
 

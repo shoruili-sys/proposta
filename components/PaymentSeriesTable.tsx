@@ -22,8 +22,10 @@ interface PaymentSeriesTableProps {
 
 const typeLabels: Record<SeriesType, string> = {
   ATO: 'Ato',
+  ATV_CONTRATO: 'Atv. Contrato',
   SINAL: 'Sinal',
   MENSAIS: 'Mensais',
+  SEMESTRAIS: 'Semestrais',
   ANUAIS: 'Anuais',
   CHAVES: 'Chaves',
   FINANCIAMENTO: 'Financiamento',

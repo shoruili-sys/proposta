@@ -19,6 +19,9 @@ const referenceProposal: ProposalData = {
   area: '273,56',
   pricePerM2: '12.407,52',
   tableTotal: '',
+  governmentSubsidies: { mcmv: '', casaPaulista: '' },
+  useFgts: false,
+  fgtsValue: '',
   series: [
     series('1', 'ATO', '2026-05', '1', '169.710,07'),
     series('2', 'SINAL', '2026-06', '2', '135.768,05'),
@@ -81,6 +84,62 @@ describe('exemplo das telas de referência', () => {
 });
 
 describe('aprovação e validação', () => {
+  it('abate subsídios do total e FGTS somente do financiamento', () => {
+    const proposal: ProposalData = {
+      ...referenceProposal,
+      governmentSubsidies: { mcmv: '10.000', casaPaulista: '5.000' },
+      useFgts: true,
+      fgtsValue: '14.000',
+      series: [series('1', 'FINANCIAMENTO', '2027-07', '1', '194.000')],
+    };
+
+    const metrics = calculateMetrics(proposal);
+    expect(metrics.seriesTotalValue).toBeCloseTo(194000, 2);
+    expect(metrics.subsidyValue).toBeCloseTo(15000, 2);
+    expect(metrics.totalValue).toBeCloseTo(179000, 2);
+    expect(metrics.financingValue).toBeCloseTo(194000, 2);
+    expect(metrics.fgtsValue).toBeCloseTo(14000, 2);
+    expect(metrics.netFinancingValue).toBeCloseTo(180000, 2);
+  });
+
+  it('impede subsídios e FGTS superiores aos valores que abatam', () => {
+    const proposal: ProposalData = {
+      ...referenceProposal,
+      governmentSubsidies: { mcmv: '200.000', casaPaulista: '' },
+      useFgts: true,
+      fgtsValue: '195.000',
+      series: [series('1', 'FINANCIAMENTO', '2027-07', '1', '194.000')],
+    };
+
+    const errors = validateProposal(proposal);
+    expect(errors).toContain('O total dos subsídios não pode exceder o total das séries de pagamento.');
+    expect(errors).toContain('O valor do FGTS não pode exceder o total do financiamento.');
+  });
+
+  it('conta Atv. Contrato como entrada à vista sem contar Semestrais como mensais', () => {
+    const proposal: ProposalData = {
+      unit: 'A-101',
+      deliveryDate: '2027-06-15',
+      area: '100',
+      pricePerM2: '1.000',
+      tableTotal: '',
+      governmentSubsidies: { mcmv: '', casaPaulista: '' },
+      useFgts: false,
+      fgtsValue: '',
+      series: [
+        series('1', 'ATV_CONTRATO', '2026-01', '1', '2.000'),
+        series('2', 'SEMESTRAIS', '2026-07', '2', '1.000'),
+        series('3', 'MENSAIS', '2026-02', '6', '500'),
+      ],
+    };
+
+    const metrics = calculateMetrics(proposal);
+    expect(metrics.totalValue).toBeCloseTo(7000, 2);
+    expect(metrics.cashCapturePercentage).toBeCloseTo((2000 / 7000) * 100, 4);
+    expect(metrics.entryPercentage).toBeCloseTo((2000 / 7000) * 100, 4);
+    expect(metrics.monthlyCapturePercentage).toBeCloseTo((500 / 7000) * 100, 4);
+  });
+
   it('aprova uma proposta que atende aos quatro critérios', () => {
     const proposal: ProposalData = {
       unit: 'A-101',
@@ -88,6 +147,9 @@ describe('aprovação e validação', () => {
       area: '100',
       pricePerM2: '1.000',
       tableTotal: '',
+      governmentSubsidies: { mcmv: '', casaPaulista: '' },
+      useFgts: false,
+      fgtsValue: '',
       series: [
         series('1', 'ATO', '2026-01', '1', '5.000'),
         series('2', 'SINAL', '2026-02', '1', '10.000'),
@@ -103,7 +165,10 @@ describe('aprovação e validação', () => {
   });
 
   it('bloqueia análise incompleta e pagamentos não financiados após a entrega', () => {
-    const empty: ProposalData = { unit: '', deliveryDate: '', area: '', pricePerM2: '', tableTotal: '', series: [] };
+    const empty: ProposalData = {
+      unit: '', deliveryDate: '', area: '', pricePerM2: '', tableTotal: '', series: [],
+      governmentSubsidies: { mcmv: '', casaPaulista: '' }, useFgts: false, fgtsValue: '',
+    };
     expect(validateProposal(empty).length).toBeGreaterThan(0);
 
     const invalid = {

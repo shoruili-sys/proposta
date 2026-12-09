@@ -8,6 +8,7 @@ import { DiscountModal } from '@/components/DiscountModal';
 import { Header } from '@/components/Header';
 import { PaymentSeriesTable } from '@/components/PaymentSeriesTable';
 import { PrintReport } from '@/components/PrintReport';
+import { SupportBenefitsForm } from '@/components/SupportBenefitsForm';
 import { UnitDataForm } from '@/components/UnitDataForm';
 import { ANALYSIS_CRITERIA, type AnalysisCriteria } from '@/config/analysisCriteria';
 import unitsData from '@/data/units.json';
@@ -34,6 +35,9 @@ const emptyProposal: ProposalData = {
   pricePerM2: '',
   tableTotal: '',
   series: [],
+  governmentSubsidies: { mcmv: '', casaPaulista: '' },
+  useFgts: false,
+  fgtsValue: '',
 };
 
 export default function App() {
@@ -85,7 +89,8 @@ export default function App() {
   const series = useMemo(() => applyDiscount(proposal.series, discount), [proposal.series, discount]);
   const displayProposal = useMemo<ProposalData>(() => ({ ...proposal, series }), [proposal, series]);
   const metrics = useMemo(() => calculateMetrics(displayProposal), [displayProposal]);
-  const originalTotal = useMemo(() => calculateMetrics(proposal).totalValue, [proposal]);
+  const originalMetrics = useMemo(() => calculateMetrics(proposal), [proposal]);
+  const originalTotal = originalMetrics.totalValue;
   const discountValue = useMemo(() => getDiscountValue(proposal.series, discount), [proposal.series, discount]);
 
   const clearResult = useCallback(() => {
@@ -95,6 +100,19 @@ export default function App() {
   }, []);
 
   const updateUnit = useCallback((field: keyof UnitData, value: string) => {
+    setProposal((current) => ({ ...current, [field]: value }));
+    clearResult();
+  }, [clearResult]);
+
+  const updateSubsidy = useCallback((program: keyof ProposalData['governmentSubsidies'], value: string) => {
+    setProposal((current) => ({
+      ...current,
+      governmentSubsidies: { ...current.governmentSubsidies, [program]: value },
+    }));
+    clearResult();
+  }, [clearResult]);
+
+  const updateFgts = useCallback((field: 'useFgts' | 'fgtsValue', value: boolean | string) => {
     setProposal((current) => ({ ...current, [field]: value }));
     clearResult();
   }, [clearResult]);
@@ -188,7 +206,7 @@ export default function App() {
           </section>
 
           <section aria-label="Resumo rápido" className="quick-stats">
-            <div><span>Proposta</span><strong>{metrics.totalValue > 0 ? formatCurrency(metrics.totalValue) : '—'}</strong></div>
+            <div><span>Proposta líquida</span><strong>{metrics.totalValue > 0 ? formatCurrency(metrics.totalValue) : '—'}</strong></div>
             <div><span>Tabela nominal</span><strong>{metrics.tableValue > 0 ? formatCurrency(metrics.tableValue) : '—'}</strong></div>
             <div><span>Diferença</span><strong className={metrics.nominalDifference < 0 ? 'text-warning' : ''}>{metrics.totalValue > 0 && metrics.tableValue > 0 ? formatCurrency(metrics.nominalDifference) : '—'}</strong></div>
             <div><span>Séries</span><strong>{String(series.length).padStart(2, '0')}</strong></div>
@@ -200,7 +218,7 @@ export default function App() {
               <PaymentSeriesTable
                 series={series}
                 originalSeries={proposal.series}
-                originalTotalValue={originalTotal}
+                originalTotalValue={originalMetrics.seriesTotalValue}
                 discount={discount}
                 onAdd={addSeries}
                 onRemove={removeSeries}
@@ -208,6 +226,14 @@ export default function App() {
                 onReorder={reorderSeries}
                 onCancelDiscount={handleCancelDiscount}
                 onAnalyzeDiscount={handleAnalyze}
+              />
+              <SupportBenefitsForm
+                governmentSubsidies={proposal.governmentSubsidies}
+                useFgts={proposal.useFgts}
+                fgtsValue={proposal.fgtsValue}
+                onSubsidyChange={updateSubsidy}
+                onFgtsToggle={(enabled) => updateFgts('useFgts', enabled)}
+                onFgtsValueChange={(value) => updateFgts('fgtsValue', value)}
               />
 
               {errors.length > 0 && (

@@ -17,8 +17,10 @@ interface PrintReportProps {
 
 const typeLabels: Record<PaymentSeries['type'], string> = {
   ATO: 'Ato',
+  ATV_CONTRATO: 'Atv. Contrato',
   SINAL: 'Sinal',
   MENSAIS: 'Mensais',
+  SEMESTRAIS: 'Semestrais',
   ANUAIS: 'Anuais',
   CHAVES: 'Chaves',
   FINANCIAMENTO: 'Financiamento',
@@ -121,9 +123,19 @@ export function PrintReport({
               </tr>
             )}
             <tr>
-              <td colSpan={4}>Total da proposta</td>
+              <td colSpan={4}>Total das séries</td>
               <td className="num">{formatCurrency(displayTotal)}</td>
               <td className="num">100,00%</td>
+            </tr>
+            <tr>
+              <td colSpan={4}>Subsídios MCMV + Casa Paulista</td>
+              <td className="num">− {formatCurrency(metrics.subsidyValue)}</td>
+              <td className="num">—</td>
+            </tr>
+            <tr>
+              <td colSpan={4}>Valor líquido da proposta</td>
+              <td className="num">{formatCurrency(metrics.totalValue)}</td>
+              <td className="num">—</td>
             </tr>
           </tfoot>
         </table>
@@ -133,7 +145,12 @@ export function PrintReport({
         <h2 className="print-section-title">03 · Comparativo financeiro</h2>
         <dl className="print-summary">
           <div><dt>Valor nominal de tabela</dt><dd>{formatCurrency(metrics.tableValue)}</dd></div>
-          <div><dt>Total da proposta</dt><dd>{formatCurrency(displayTotal)}</dd></div>
+          <div><dt>Total das séries</dt><dd>{formatCurrency(displayTotal)}</dd></div>
+          <div><dt>Subsídios MCMV + Casa Paulista</dt><dd>− {formatCurrency(metrics.subsidyValue)}</dd></div>
+          <div><dt>Valor líquido da proposta</dt><dd>{formatCurrency(metrics.totalValue)}</dd></div>
+          <div><dt>Financiamento aprovado</dt><dd>{formatCurrency(metrics.financingValue)}</dd></div>
+          <div><dt>FGTS aplicado</dt><dd>− {formatCurrency(metrics.fgtsValue)}</dd></div>
+          <div><dt>Financiamento após FGTS</dt><dd>{formatCurrency(metrics.netFinancingValue)}</dd></div>
           <div><dt>Diferença nominal</dt><dd>{formatCurrency(metrics.nominalDifference)} ({formatPercentage(metrics.nominalDifferencePercentage)})</dd></div>
           <div><dt>Valor da proposta por m²</dt><dd>{formatCurrency(metrics.proposalValuePerM2)}</dd></div>
           <div><dt>Entrada (ato + sinal)</dt><dd>{formatPercentage(metrics.entryPercentage)}</dd></div>
